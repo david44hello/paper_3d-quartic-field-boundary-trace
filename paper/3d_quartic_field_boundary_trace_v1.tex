@@ -1,0 +1,1929 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Boundary Trace Determines the Interior Law of the 3D Quartic Quantum Field at Every Mass},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\title[The boundary trace of the 3D quartic field]{The Boundary Trace Determines the Interior Law of the 3D Quartic Quantum Field at Every Mass}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81T08; Secondary 60G60, 60K35, 82B26}
+\keywords{$\phi^4_3$ field, spatial Markov property, Gibbs states, Dobrushin--Lanford--Ruelle equations, phase transition, uniqueness at criticality, correlation inequalities}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25645977}{December 26, 2026, 03:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/BKLBZ.GBSDP}{mathpreprints.org/BKLBZ.GBSDP}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The $\phi^4_3$ field is too rough to have values at points. What must
+be known outside a region to predict the law of the field inside? We prove that the
+distributional trace of the field on the boundary is enough, for every
+bounded $C^2$ domain and at every positive coupling, real renormalized
+mass and constant external field. One family of conditional laws serves
+all sufficiently large enclosing reference tori and all infinite-volume Gibbs states that are
+locally normal, that is, locally absolutely continuous with respect to a
+torus law. These states are exactly the local limits from exhausting
+lattice cubes with mixtures of boundary values bounded by the inverse
+mesh. This answers questions of Barashkov and Gunaratnam for bounded
+$C^2$ domains and locally normal states. For a nonzero external field
+there is exactly one such state at every mass. At zero field let the
+critical mass be the infimum of the masses with uniformly bounded lattice
+susceptibility. There is exactly one such state at and above it, although the
+susceptibility diverges at the critical mass. Below it there are at least
+two, translation invariant and with opposite nonzero means. In the
+greatest and in the least state the trace also separates the two sides of
+an unbounded domain with locally $C^2$ boundary.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/BKLBZ.GBSDP}{mathpreprints.org/BKLBZ.GBSDP} and \href{https://github.com/david44hello/paper_3d-quartic-field-boundary-trace/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 03:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25645977}{doi:10.5281/zenodo.25645977} (latest \href{https://doi.org/10.5281/zenodo.25645976}{25645976}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-quartic-field-boundary-trace/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+
+\section{The boundary as a random distribution}
+
+The field in three dimensions cannot be evaluated pointwise. Even if
+one constructs a restriction to a surface, weak convergence from a
+lattice does not guarantee that this restriction contains all the
+information needed to separate the two sides. We show that it does
+for closed smooth boundaries. Our results are as follows.
+\begin{itemize}[leftmargin=*]
+\item A single family of conditional laws works both in sufficiently
+large enclosing reference tori and in infinite volume, including masses at which there may be
+more than one state.
+\item The resulting Gibbs equations characterize the locally normal
+states by approximation from distant lattice boundaries.
+\item A nonzero external field selects a unique such state, with no
+assumption of translation invariance or of a zero-field mass gap.
+\item At zero field we locate the transition for the full class of
+locally normal Gibbs states, including uniqueness at the transition.
+\item Extreme states can be approximated with deterministic lattice
+data. In the greatest and least states the trace separates the two
+sides even for unbounded domains with locally $C^2$ boundary.
+\end{itemize}
+
+Barashkov and Gunaratnam proved a Markov property on cylinders
+\cite[Theorem~1.4]{BG} and a gluing formula on tori
+\cite[Corollary~1.3]{BG}, and asked about general domains and Gibbs
+equations in \cite[Section~1.5(ii)]{BG}. In our earlier paper
+\cite[Theorem~1.2]{J} we proved a plane Markov property in infinite volume above a threshold defined by
+the lattice susceptibility, using noisy observations of a separating
+row. Our Section~\ref{sec:surface} follows the proof in
+\cite[Section~10]{J}: noise on the separating spins, a lower bound on
+the Hessian, and averages over finitely many patches.
+Section~\ref{sec:unbounded} adapts the coupling of
+\cite[Lemma~10.4]{J}, and Section~\ref{sec:comparison} takes its two
+local estimates from \cite[Sections~5 and 6]{J}. Our surface is
+curved, so we need bounds uniform along it without translations, but
+only at fixed volume.
+A separate comparison at positive distance then transfers the
+conditional laws even in the absence of long-range mixing.
+Peroni and Weber \cite{PW} study uniqueness for stochastic
+quantization above the susceptibility threshold. Here the equations
+are spatial conditional probabilities. Zhao \cite{Zhao} studies
+relaxation on tori and establishes static estimates near the lattice
+critical mass. We use his critical two-point and distant-field bounds,
+which rest in part on the bubble estimate in
+\cite[Appendix~C]{Zhao}, to identify the transition in the
+continuum Gibbs equations.
+
+The argument has two different scales. On a fixed torus we approximate
+the predictions of fixed bounded smooth interior cylinders with bounded
+first derivatives in mean square, to any given precision, by functions
+of finitely many sharp surface averages. To prove uniqueness
+at nonzero field we bound the relative entropy on an inner cube, a
+positive distance from the changed boundary, by a constant times its
+surface area. The periodic fluctuation estimate is of volume order.
+Balancing the two and using monotonicity yields a pointwise bound
+on the influence of the boundary.
+
+\subsection{The model}
+Take $a=2^{-n}$ for integers $n\ge1$. On $a\Z^3$ let
+$\Delta f(x)=a^{-2}\sum_{y\sim x}(f(y)-f(x))$ with nearest neighbors.
+Write $dx$ or $\int$ for lattice integration with weight $a^3$.
+Let $C_a$ be the infinite-lattice kernel of $(-\Delta+1)^{-1}$
+relative to this measure and set
+\[
+ c_a=C_a(0),\qquad b_a=96\lambda^2\int C_a(x)^3\,dx .
+\]
+Fix $\lambda>0$ and $\mu,h\in\R$. On a torus of even integer side
+$L\ge2$ or a finite cube with prescribed exterior neighbors use
+the density proportional to $\exp(-S_a^h)$ in Lebesgue measure on
+the free spins, where
+\begin{equation}\label{eq:action}
+ S_a^h=\frac a2\sum_{x\sim y}(\phi_x-\phi_y)^2+
+ \int\left(\lambda\phi_x^4+
+ \frac{1+\mu-12\lambda c_a+b_a}{2}\phi_x^2-h\phi_x\right)dx .
+\end{equation}
+Each edge meeting the free sites is counted once and the integral
+runs over free sites. All volumes use the same counterterms.
+Write $T_{a,L}^h$ for the torus law. Our embedded field is the
+atomic distribution $X_a$ with $X_a(f)=\phi(f)=\int f(x)\phi_x\,dx$.
+A cylinder $F$ is a function of finitely many evaluations on smooth
+compactly supported real tests. We denote its lattice version by $F_a$.
+The continuum spaces are $H^{-3}(\T_L^3)$ on a torus and
+$H^{-3}_{\rm loc}$ on open sets, with their Borel sigma fields.
+
+Write $Q_R(x)=\{y:|x-y|_\infty<R\}$, $Q_R=Q_R(0)$. A box limit is
+a local weak limit in law of \eqref{eq:action} on lattice cubes
+exhausting $\R^3$ as $a\downarrow0$, along any sequence for which
+the laws converge. Every compact set must eventually lie in the cubes
+with distance to the boundary tending to infinity. We permit
+arbitrary mixtures of boundary values in $[-1/a,1/a]$ on the nearest
+exterior neighbors. The mixing measure can depend on the mesh and cube.
+The spins inside a box have no cutoff. A measure on fields on $\R^3$
+is \emph{locally normal} if on each bounded open set it is absolutely
+continuous with respect to the restriction of an enclosing reference
+torus law $T_L^h$, the mesh limit of $T_{a,L}^h$ for sufficiently large
+$L$ a power of two. The set and a positive buffer are placed in one coordinate
+chart. Proposition~\ref{prop:torus} and \eqref{eq:domination} justify
+the existence and independence of the reference in this definition.
+
+For comparison with \cite[(1.4)--(1.5)]{PW}, consider the condition
+\begin{equation}\label{eq:susc}
+ \sup_{L\in 2\N,\ 0<a\le a_0}
+ \int_{\T_L^3}\E_{T_{a,L}^0}\phi_0\phi_x\,dx<\infty
+ \quad\text{for some }a_0>0
+\end{equation}
+on the indicated meshes and \emph{all} positive even sides, including
+those not used as reference volumes. Write $\mu_c$ for the
+infimum of masses $\mu$ satisfying it, with $\lambda$ fixed.
+
+\subsection{The conditional equations}
+For a bounded $C^2$ domain $D$ put $S=\partial D$ and
+$D^{\rm ext}=\R^3\setminus\overline D$, using the analogous complement
+on a torus. Write $\gamma_S X$ for the trace defined by one-sided
+smooth approximations in Lemma~\ref{lem:trace}. It is determined
+by either open restriction. For a kernel $K_D$ from trace coordinates
+to laws on fields in $D$, the Dobrushin--Lanford--Ruelle (DLR) equation is
+\begin{equation}\label{eq:dlr}
+ \mathcal L(X|_D\mid X|_{D^{\rm ext}})=K_D(\gamma_S X,\cdot)
+ \quad\text{almost surely}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For every $\lambda>0$ and real $\mu,h$ the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For each bounded $C^2$ domain $D$, there is a common kernel
+$K_D$ satisfying \eqref{eq:dlr} under every sufficiently large enclosing
+reference torus and every box limit. It is unique up to common trace
+null sets. The corresponding resampling kernels are consistent almost
+surely for each nested pair.
+\item Box limits exist. They are exactly the locally normal laws
+satisfying \eqref{eq:dlr} for every such $D$. Their restrictions to
+bounded regions have densities bounded above and away from zero
+relative to a fixed enclosing reference, uniformly over these laws
+for each fixed region and reference.
+\item If $h\ne0$ or \eqref{eq:susc} holds, there is exactly one such law.
+\end{enumerate}
+\end{theorem}
+
+The null sets may depend on the domains. At exceptional traces the
+interior kernels can be extended arbitrarily subject to measurability.
+Gluing the two open restrictions is an almost sure operation, with
+a separate measurable extension on failure. This answers the bounded smooth domain and
+locally normal specification questions raised in \cite[Section~1.5(ii)]{BG}.
+We prove (i) and (ii) in Proposition~\ref{prop:transfer}
+and (iii) in Proposition~\ref{prop:unique}.
+Theorem~\ref{thm:phase} gives the complete uniqueness criterion at zero
+field. In particular \eqref{eq:susc} fails at the critical mass,
+where uniqueness still holds. Proposition~\ref{prop:extremal}
+describes the extremal boundary laws. Theorem~\ref{thm:unbounded}
+treats the further question of unbounded separators for the greatest
+and least states. This last assertion concerns conditional independence
+within each state. It gives no common kernel across phases on
+unbounded domains.
+
+We will also use that every local limit of lattice tori with side tending
+to infinity and mesh tending to zero is a box limit. In fact take an
+inner cube with radius tending to infinity sufficiently slowly that
+the probability of inadmissible exterior neighbors tends to zero by
+Lemma~\ref{lem:cut}. For example, take radius $\min(L/4,1/a)$.
+Conditioning on admissibility there gives exactly a mixture of box
+laws on this cube, with vanishing error in total variation.
+
+\subsection{Correlation inequalities used below}
+The ferromagnetic nearest-neighbor interaction gives association
+by FKG \cite{FKG}, also with bounded intervals as spin spaces.
+Indeed the density on each product grid is log-supermodular. Riemann
+sums on bounded intervals and then quartic tails give the assertion
+for the continuous spins and increasing continuous observables used here.
+In particular increasing the pins increases the law in stochastic order,
+as seen by differentiating in the induced linear fields.
+For uncut quartic spins we use Griffiths' inequalities \cite{GKS,GS}
+at nonnegative effective fields, including contributions from pins,
+and covariance domination by the zero-field pair function at the same
+quadratic coefficients \cite{DSS,BD}. The latter permits fields of
+either sign. Both comparisons retain the diagonal part of an edge
+when an adjacent spin is fixed to zero. We use GHS only with
+nonnegative fields on uncut spins.
+
+\section{Local comparison at every mass}\label{sec:comparison}
+
+Use the maximum norm in this section, with periodic distances on tori.
+Call a pin admissible if its absolute value is at most $1/a$.
+In a \emph{cut} law all free spins are restricted to the admissible interval.
+We work at fixed $\lambda>0$ and $\mu\in\R$.
+We use two local estimates from \cite{J}. Since that paper takes the mass
+above the critical one for its main theorems, we detail the mass dependence
+here. Neither estimate uses decay at infinity.
+
+\begin{lemma}[Cost of the cut]\label{lem:cut}
+On a finite torus or in a finite box with admissible boundary values,
+allow any additional admissible pins. For the uncut law with a linear
+field $g$ satisfying $|g|\le a^{-2}$, every free site $x$ satisfies
+\[
+ \Pp(|\phi_x|>1/a)\le 2\exp(-c/\sqrt a)
+\]
+for all sufficiently small $a$, independently of the volume and the pins.
+The probability of a violation on $n$ sites, and the total variation cost
+of imposing the cut on them, are at most $2n\exp(-c/\sqrt a)$.
+\end{lemma}
+
+\begin{proof}
+Here is the argument of \cite[Lemma~5.3]{J}, also on a torus.
+By symmetry and association we can bound the positive tail with
+all pins $1/a$ and field $|g|$. Write $v$ for the largest free mean,
+attained at $y$. Since $1+\mu-12\lambda c_a+b_a\ge-C/a$ and
+$\E\phi_y^3\ge v^3$ by Griffiths' inequalities, the equation of motion gives
+\[
+ 4\lambda v^3\le 6a^{-2}(a^{-1}-v)_+ + Ca^{-1}v + a^{-2}.
+\]
+Thus $v\le (1-c_1)/a$ for a fixed $c_1>0$ and small $a$.
+For the zero-field law on the free sites with zero pins, let $B$ be
+the largest second moment. Integrating by parts against the spin at a
+maximizing site gives $4\lambda B^2\le a^{-3}+Ca^{-1}B$, since the
+Laplacian term in the action derivative has nonnegative pairing with
+that spin. Hence $B\le C a^{-3/2}$. With arbitrary fields and pins the
+centered exponential moment at a site is bounded by $\exp(t^2B/2)$
+at parameter $t$, by integrating the covariance bound of Ding, Song
+and Sun \cite{DSS} along the tilt. The spins are in the Griffiths--Simon
+class \cite{GS}, and pins enter as linear fields. This proves the tail.
+The last assertion follows by conditioning on the cut event.
+\end{proof}
+
+\begin{proposition}[Fixed distance]\label{prop:comparison}
+Consider the cut law on a torus, with $|g|\le a^{-2}$ and any admissible
+pins. For disjoint sets of free sites $U,V$ let $p(i,j)$ be the joint
+density of their spins, using the continuous positive version on the
+closed cube and the conditional laws given by normalizing it.
+Suppose $U$ is covered by $p_0$ cubes of side $w$
+at distance at least $w$ from $V$, with $0<w\le 1/4$. For $a\le a_0(w)$,
+\begin{equation}\label{eq:cross}
+ \left|\log\frac{p(i,j)p(i',j')}{p(i,j')p(i',j)}\right|\le C(w)p_0
+\end{equation}
+for all admissible values, including endpoints. The constants are
+independent of the torus, the pins, $g$ and $p_0$. In particular the laws on
+$U$ conditional on any two such values on $V$ have density ratio between
+$\exp(\pm C(w)p_0)$, and the same comparison holds with the marginal on
+$U$ or with any mixtures of the conditional laws.
+\end{proposition}
+
+\begin{proof}
+We isolate the fixed-scale part of \cite[Lemma~6.2(i)]{J}.
+On a finite set $D$ with zero exterior let $\Gamma_D(U,V)$ be the
+supremum of the left side of \eqref{eq:cross} for the \emph{uncut} law,
+allowing arbitrary linear fields and other pins, with only $i,i',j,j'$
+restricted to the admissible range. A superscript $\tau$ indicates a
+further quadratic mass $\tau\ge0$ on a designated set.
+By \cite[Lemma~5.2]{J} the extremal values occur without the fields and
+other pins, with the two sets at the corners $\pm 1/a$. In particular
+$\tanh(\Gamma_D^\tau/4)$ is the correlation of the two Ising signs
+representing those corners. This finite-graph comparison holds for
+arbitrary quadratic coefficients. The additional mass leaves the
+one-site measures in the same class.
+
+Choose a dyadic $r\le w/20$ small enough for the thin-box estimates below.
+First let $U$ be the closed cube of radius $r$ about a lattice site,
+$D$ the concentric closed cube of radius $8r$, and $V'$ its outermost
+row. Put the extra mass on the shell of radii $3r$ through $7r$. Let
+$v^\tau$ be the mean with values zero on $U$ and $1/a$ on $V'$, and
+write $|z|$ for distance to the center. The last-exit bound in
+\cite[Lemma~6.2, proof, tool (1)]{J} gives
+\[
+ \tanh(\Gamma_D^\tau(U,V')/4)
+ \le C(r)\max_{|z|=2r}v_z^\tau .
+\]
+Indeed the outgoing flux from the sign on $U$ through the cube of radius
+$2r$ has sum at most $C(r)$ by \cite[Proposition~4.7]{J}.
+The means a distance at least $r$ from $V'$ are bounded by $C(r)$ by
+\cite[Proposition~4.8]{J}. By the Simon--Lieb inequality in the cube of
+radius $4r$ and \cite[Lemma~4.5(i)]{J}, the displayed maximum is at
+most $11/10$ times the maximum at radius $4r$. Around each point at that
+radius the cube of radius $r$ is in the mass layer. Successive applications
+of \cite[Lemma~4.5(iii)]{J} on cubes of dyadic radius
+$5/\sqrt\tau\le\delta<10/\sqrt\tau$ bound this last maximum by
+$C(r)4^{1-r\sqrt\tau/10}$. In this application one can decrease the
+added mass to $25/\delta^2$ by Griffiths' inequality. These are tools
+(2)--(4) in the same proof. All the cited thin-box estimates hold for
+every fixed real $\mu$, choosing $4r$ sufficiently small and then $a$
+small at fixed $\tau$.
+
+Fix $\tau$ so the bound for the hyperbolic tangent is at most $1/2$.
+The mass insertion inequality \cite[Lemma~6.1]{J} gives
+\[
+ \Gamma_D(U,V')\le 3+\tau\int_{3r\le |z|\le7r} v_z^2\,dz\le C(r),
+\]
+where $v$ is now the mean at zero added mass with both sets pinned at
+$1/a$. Again use \cite[Proposition~4.8]{J}, since the shell is separated
+from both sets. The insertion inequality uses two copies on a finite
+graph and Griffiths' inequalities, with no susceptibility assumption.
+
+To apply this estimate on a cut torus, first include the whole outer
+row $V'$ and the exterior of $D$ in the second set. Enlarging either
+set preserves a cross-ratio bound for the original sets by integrating
+the four-density inequality in the extra variables. If some of these
+sites were pins, put their values in all four factors before integrating.
+The same observation allows the first set to be any subset of $U$.
+For the enlarged sets only the spins in $V'$ matter on the outside:
+all exterior factors cancel. For each of the four densities the integral
+over the remaining free sites in $D$ differs from its uncut counterpart
+by a factor in $[1-2\#D\,e^{-c/\sqrt a},1]$, by Lemma~\ref{lem:cut}.
+Common normalizations cancel. Thus the additional log cost is $o(1)$
+at fixed $r$, uniformly in the pins. Each covering cube splits into
+$O_w(1)$ pieces inside such smaller cubes, with the original $V$ outside
+their radius-$8r$ boxes. Change the values from $i$ to $i'$ on disjoint
+pieces in succession, keeping all other pieces pinned. The logarithms
+add, which proves \eqref{eq:cross}. The densities extend continuously
+and positively to the closed intervals. Integration in $i'$ and then
+averaging over boundary data proves the last assertion.
+\end{proof}
+
+\begin{corollary}[Comparison on a fixed region]\label{cor:local}
+Let $U$ be a bounded region inside a fixed cube $B$ with positive
+buffer. Consider any two uncut laws $P_a,P'_a$ on tori or boxes
+containing $B$ and its nearest exterior neighbors in a common chart,
+with the same fixed bulk parameters $\lambda,\mu,h$ throughout
+and admissible remote boundary data, possibly
+random. For any measurable $0\le A\le1$ on the sites in $U$,
+\begin{equation}\label{eq:local}
+ \E_{P_a} A\le C\,\E_{P'_a} A + o(1)
+\end{equation}
+and conversely. The error tends to zero uniformly over $A$, the
+enclosing volumes and their boundary data, at fixed $U,B$.
+\end{corollary}
+
+\begin{proof}
+Condition on the exterior neighbors of $B$. Inadmissible values there
+cost $o(1)$ by Lemma~\ref{lem:cut}, as does cutting the free sites
+inside $B$ given admissible values. Each resulting law in $B$ is the
+conditional law in the same auxiliary cut torus given these exterior
+neighbors. Apply Proposition~\ref{prop:comparison} with a fixed cover
+of $U$ and average. Only sites in $B$ and its nearest exterior layer
+are counted in the errors, even for arbitrarily fast growth of the
+enclosing volume.
+\end{proof}
+
+\section{One reference volume and its traces}\label{sec:torus}
+
+Fix the side $L$ of an even integer torus. In this section constants can
+depend on $L$. No limit in the size of this torus is used to construct
+the conditional law.
+
+\subsection{Bounds on the periodic two-point function}
+
+Denote by $C_{a,L}$ the periodic free kernel of $(-\Delta+1)^{-1}$.
+For $x$ a shortest periodic displacement,
+\begin{equation}\label{eq:free}
+ 0\le C_{a,L}(x)-C_a(x)\le C_L,\qquad
+ 0\le C_{a,L}(x)\le C_L/(|x|+a).
+\end{equation}
+Also $C_{a,L}$ converges uniformly off every neighborhood of the
+diagonal to the continuum kernel $C_L^{\rm per}$ of the same operator.
+Here and below such convergence concerns the values at lattice points.
+To see these facts, integrate the periodic heat kernel against $e^{-t}dt$.
+For $t\le1$ put $u=\sqrt{t+a^2}$. The infinite lattice heat kernel
+is bounded by $C u^{-3}\exp(-c|x|/u)$ by the one-dimensional contour
+shift in \cite[proof of Lemma~4.1]{J}, applied in each coordinate.
+Periodize this estimate. The images other than the chosen representative
+cost at most $C_L u^{-3}\exp(-cL/u)$, integrable uniformly at zero.
+Integrating the principal term after the change to $u$ gives
+$C/(|x|+a)$. For $t\ge t_0>0$ use the Fourier series with multiplier
+$e^{-t\omega_a(p)}$, where
+\[
+ p\in (2\pi/L)\Z^3\cap[-\pi/a,\pi/a)^3,\qquad
+ \omega_a(p)=4a^{-2}\sum_{j=1}^3\sin^2(ap_j/2)\ge 4|p|^2/\pi^2 .
+\]
+The sum is uniformly bounded and converges at each fixed $t>0$
+uniformly in space, by summable domination. This proves the assertions.
+
+\begin{lemma}\label{lem:pair}
+For every fixed real $\mu$, the zero-field pair function
+$G(x,y)=\E_{T_{a,L}^0}\phi_x\phi_y$ satisfies
+\[
+ |G(x,y)-C_a(x-y)|\le C_L,\qquad
+ 0\le G(x,y)\le C_L/(|x-y|+a)
+\]
+on shortest displacements. The constants can be taken uniform on
+compact real mass intervals.
+\end{lemma}
+
+\begin{proof}
+At zero field the infrared bound \cite{FSS} gives
+$0\le\widehat G(p)\le 1/\omega_a(p)$ for $p\ne0$,
+where the hat uses lattice volume measure on $G(0,\cdot)$.
+Indeed Gaussian domination for shifted edge differences, expanded
+to second order on a mode, gives this normalization as in
+\cite[proof of Lemma~6.4]{J}. The constant mode is bounded as well.
+For a fixed nonnegative smooth bump in a chart, its field integral
+has bounded second moment by \cite[Lemma~1.11]{PW}, whose lattice
+assertion holds at every mass. Its lattice integral stays positive
+if the bump is nonzero. In the Fourier formula for the second moment
+all terms are nonnegative, and the zero term alone is $L^{-3}$
+times the square of that integral times $\widehat G(0)$.
+
+It follows that the positive part of
+$\widehat G(p)-(1+\omega_a(p))^{-1}$ has bounded sum with weight
+$L^{-3}$, using $\sum_{p\ne0}|p|^{-4}<\infty$ at fixed $L$.
+The signed sum is $G(0,0)-C_{a,L}(0)$. Restrict to the interior of
+a small fixed dyadic cube about zero by setting all other spins to
+zero. This decreases the pair function by Griffiths' inequalities,
+by increasing the quadratic penalties on the omitted sites to infinity.
+The Dirichlet cube estimate \cite[Lemmas~4.1(iii) and 4.3]{J} at
+zero additional mass gives $G(0,0)\ge c_a-C$. By \eqref{eq:free}
+the signed sum is bounded below, hence the negative part has bounded
+sum too. Fourier inversion and \eqref{eq:free} prove the bounds.
+Entrywise monotonicity in the mass allows the use of the two endpoints
+of any compact interval.
+\end{proof}
+
+\begin{proposition}\label{prop:torus}
+For every sufficiently large $L$ that is a power of two, the laws
+$T_{a,L}^h$ converge in $H^{-3}(\T_L^3)$ to a law $T_L^h$,
+at every real mass and field. At fixed mass $T_L^h$ is the normalized
+tilt of $T_L^0$ by $\exp(hX(1))$.
+\end{proposition}
+
+\begin{proof}
+At $h=0$, Lemma~\ref{lem:pair} bounds the second moments of the
+Fourier coefficients of the atomic field uniformly in their frequencies.
+Thus its expected squared $H^{-2}$ norm is bounded and the compact
+embedding in $H^{-3}$ gives tightness. At sufficiently large masses,
+convergence of the characteristic functionals follows from
+\cite[(1.20), proof of Theorem~1.1]{PW}. In their notation the coupling
+is $4\lambda$ and the mass is $1+\mu$, by their (1.3), (2.8), (2.12)
+and the convention after (2.9) of infinite-lattice counterterms.
+We only use (1.20) when the unit-torus mesh $a/L$ in their
+Remark~2.2 is dyadic. This explains the choice of reference sides.
+In particular $9(4\lambda)^2(2/3)\int C_a^3=b_a$.
+We may take a whole open interval of such masses at the same $L$:
+choose a single auxiliary mass strictly above their threshold and
+an interval separated above it by a positive distance. The condition
+on $L$ in their Theorem~1.2 then follows uniformly from their (2.9).
+
+For clarity we give the continuation to other masses. Fix a real base
+mass $m$ and use expectations at $(m,0)$. For $z\in\mathbb C$ put
+\[
+ Q_a=\int(\phi_x^2-c_a)\,dx,\quad
+ D_a(z)=\E e^{-(z-m)Q_a/2},\qquad
+ N_a(z)=\E\big[e^{i\phi(f)}e^{-(z-m)Q_a/2}\big],
+\]
+where $f$ is a real smooth torus test. These functions are entire by
+the finite-dimensional quartic tail. At real $t$ the logarithmic
+derivative of $D_a$ is minus one half the expectation of $Q_a$
+at mass $t$. Lemma~\ref{lem:pair} bounds this derivative on real
+compacts uniformly in $a$. Since $D_a(m)=1$, the denominators are
+bounded above and away from zero there. Both entire functions have
+absolute value at most $D_a(\operatorname{Re} z)$.
+By normal families every sequence has a locally uniformly convergent
+subsequence of pairs. For any two limiting pairs the cross products
+agree on the large-mass interval by the convergence just proved, hence
+everywhere by the identity theorem. Their quotients therefore agree on
+the real line. This proves convergence at each real mass by tightness
+and the determining property of smooth tests.
+
+Finally $X_a(1)=\phi(1)$ has uniformly bounded exponential moments
+of every fixed order at zero field. Indeed along a constant field tilt
+the second derivative of the logarithmic moment generating function
+is bounded by its value at zero by the covariance comparison
+\cite[Proposition~2.4]{BD} and this value is bounded by
+Lemma~\ref{lem:pair}. The tilt densities are thus bounded in every
+finite $L^p$ uniformly in $a$, and convergence under the tilt follows
+by truncation. For any other fixed even side the same tightness and
+tilt estimates still give subsequential limits.
+\end{proof}
+
+\subsection{A trace defined from either open side}
+
+Let $S=\partial D$ in an interior chart and let $\sigma$ be its surface
+area. Use Euclidean distance to $S$, and write $\pi$ for nearest
+projection in a tubular neighborhood. Put
+\[
+ S_a=\{s:\dist(s,S)\le2a\},\qquad
+ n_a(p)=\#\{s\in S_a:|s-p|\le4a\},\qquad
+ m_s=\int_S\frac{\one_{\{|s-p|\le4a\}}}{n_a(p)}\,d\sigma(p).
+\]
+The set $S_a$ separates the two open sides on the nearest-neighbor
+graph. For $p\in S$ the nearest lattice point belongs to $S_a$, so
+$1\le n_a(p)\le C$. Local graph coordinates and
+$|s-\pi(s)|\le2a$ give $c a^2\le m_s\le C a^2$. The measure
+$\sigma_a$ with masses $m_s$ assigns at most $C r^2$ to any ball of
+radius $r\ge a$, since only surface points in the ball enlarged by
+$4a$ contribute. Splitting the area this way moves each unit of mass
+by at most $4a$, or $6a$ after projection. Thus both $\sigma_a$ and
+its projection converge weakly to $\sigma$.
+
+\begin{lemma}\label{lem:trace}
+There is a sharp trace $\gamma_S X$ under $T_L^h$, measurable from
+either open side. For bounded functions $b$ on $S$ continuous except
+on an area-null set,
+\[
+ \int_{S_a} b(\pi(s))\phi_s\,d\sigma_a(s)
+ \ \Longrightarrow\ (\gamma_S X)(b)
+\]
+jointly for finite lists and with the bulk field. The left side can
+be replaced by smooth bulk smears from either side with error tending
+to zero in probability, first taking upper limits as $a\to0$, then
+shrinking the smoothing scale. The trace sigma field is generated up
+to completion by countably many continuous tests.
+\end{lemma}
+
+\begin{proof}
+Work first at $h=0$. For any signed weights $\alpha$ on the sites,
+the infrared bound including the constant mode as estimated in
+Lemma~\ref{lem:pair} gives
+\begin{equation}\label{eq:traceenergy}
+ \E\left|\sum_x\alpha(x)\phi_x\right|^2
+ \le C(L)\sum_{x,y}\alpha(x) C_{a,L}(x-y)\alpha(y).
+\end{equation}
+Indeed $\widehat G(p)\le C(L)/(1+\omega_a(p))$ since the nonzero
+frequencies are separated from zero. We use this bound for differences
+of measures, retaining their signs.
+
+The measures $b(\pi(s))\,d\sigma_a(s)$ converge weakly to $b\,d\sigma$
+by the area splitting formula and dominated convergence. To approximate
+the latter measure on either open side push it along the corresponding
+unit normal by distance $\epsilon$ and convolve with a nonnegative
+smooth probability kernel supported in a ball of radius $\epsilon/3$.
+Write $b_\epsilon$ for the resulting smooth bulk density. These measures
+converge weakly to $b\,d\sigma$ and their total variations on balls of
+radius $r$ are at most $C\|b\|_\infty r^2$, uniformly in $\epsilon$.
+This follows from uniform local graph bounds on the parallel surfaces
+and averaging over translations. For fixed $\epsilon$ the sampled
+weights $a^3 b_\epsilon(x)$ have the same ball bound for $r\ge a$
+and $a$ sufficiently small: the density is $O(\|b\|_\infty/\epsilon)$
+on a tube of width $O(\epsilon)$, and one can enlarge the balls and
+tube by the lattice cell radius.
+
+For each of these weights the contribution of $|x-y|\le r$ to the
+absolute kernel sum against the other, for fixed $x$, is $O(r)$
+when $a\le r$ by \eqref{eq:free} and dyadic summation down to $a$.
+The continuum version follows the same way. Away from the diagonal use
+a continuous cutoff, uniform convergence of the kernels and weak
+convergence of the measures. Thus for the difference of the surface
+and sampled bulk weights the right hand side of \eqref{eq:traceenergy}
+converges, at fixed $\epsilon$, to the corresponding bound with
+$C_L^{\rm per}$ and $b\,d\sigma-b_\epsilon\,dx$. This tends to zero
+as $\epsilon\downarrow0$ by the same diagonal argument.
+
+Applying the bound also to two smooth approximations and passing to
+the continuum by lower semicontinuity proves that $X(b_\epsilon)$
+is Cauchy in $L^2$, with the same limit on either side. Define this
+limit to be $(\gamma_S X)(b)$. Approximation gives the asserted joint
+convergence. The bound with kernel $C_L^{\rm per}$ on $S$ controls
+the squared $L^2$ norm of the random variable by $C\|b\|_{L^2(S)}^2$
+by the bounded row integrals. Continuous functions in a countable
+dense family therefore suffice. This also gives a distributional
+realization: in a finite family of surface charts localize by a
+partition of unity and use Fourier tests in enclosing two-dimensional
+squares. Their second moments are uniformly bounded, so the localized
+coefficients give $H^{-2}$ distributions almost surely. Equivalently
+one can keep the countable coordinates. A common subsequence of
+smoothings for these coordinates gives Borel versions read from
+either open side. The uniform $L^2$ bound on the tilt densities and
+the limiting absolute continuity in Proposition~\ref{prop:torus}
+transfer the approximation in probability to $h\ne0$. This yields
+joint convergence there as well.
+\end{proof}
+
+\section{What the sharp trace retains}\label{sec:surface}
+
+Fix the reference torus and $S=\partial D$ as above. All constants in this
+section may depend on $L,S,\lambda,\mu$ and $h$. The issue is that even
+joint convergence of the fields and the traces need not preserve conditional
+independence. We show that for interior observations the information in all
+the separating spins can be recovered, to any prescribed accuracy, from
+finitely many averages on $S$.
+
+For a patch $B\subset S$ write $B_a=\{s\in S_a:\pi(s)\in B\}$. Given
+a finite partition into patches of positive area with area-null boundaries,
+write $Z_a$ for the vector with entries
+$\sigma_a(B_a)^{-1}\int_{B_a}\phi\,d\sigma_a$ and $Z$ for the corresponding
+averages of $\gamma_S X$ with respect to $\sigma$.
+
+\begin{proposition}\label{prop:predict}
+Let $F$ be a bounded smooth cylinder with bounded first derivatives
+and tests supported compactly in $D$. Let $F_a$ denote its lattice version and put
+$f_a(\phi_{S_a})=\E_{T_{a,L}^h}[F_a\mid\phi_{S_a}]$.
+For each sufficiently large integer $k$ there is a partition as above and
+there are continuous functions $A_{a,k},A_k$ of its averages, bounded by
+$\|F\|_\infty$, such that $A_{a,k}\to A_k$ locally uniformly as $a\to0$ and
+\begin{equation}\label{eq:predict}
+ \E_{T_{a,L}^h}|f_a-A_{a,k}(Z_a)|^2\le C_F/k
+\end{equation}
+for all sufficiently small $a$ depending on $k$. In particular
+\[
+ \limsup_{a\to0}\E_{T_{a,L}^h}|f_a-A_k(Z_a)|^2\le C_F/k,\qquad
+ \E_{T_L^h}\big|\E_{T_L^h}[F\mid\gamma_S X]-A_k(Z)\big|^2\le C_F/k .
+\]
+The same function $f_a$ gives the conditional mean in any enclosing
+uncut lattice volume with the same local action and arbitrary distant pins.
+\end{proposition}
+
+We adapt the noisy observations of \cite[Section~10]{J}. There are two
+geometric difficulties. We need linear decay next to a curved set of
+fixed spins, and the susceptibility on the surface must have leading
+constant one at \emph{each} site, without translations along the surface.
+
+\subsection{A weighted boundary estimate}
+
+Here and in the next subsection all pair functions are taken at zero
+external field. In addition to $G$ of Lemma~\ref{lem:pair}, use $H$ with
+the spins on $S_a$ fixed at zero, extended by zero there, and $G_k$ with
+the extra term $\frac k2\int_{S_a}\phi^2\,d\sigma_a$ in the action.
+Griffiths' inequalities give $0\le H\le G_k\le G$ entrywise. Indeed the
+derivative with respect to a quadratic penalty is nonpositive, and
+infinite penalty at fixed mesh imposes a zero spin. Put
+\[
+ d(x)=\dist(x,S),\qquad \rho(x)=\min(1,d(x)+a),\qquad w(x)=\rho(x)^{-3/4}.
+\]
+Distances to $S$ are Euclidean. We use shortest periodic displacements.
+
+For $P=H$ or $G_k$ write $\Lambda$ for its free sites and set
+\[
+ \begin{split}
+ J_P b(x)&=96\lambda^2\int_\Lambda P(x,z)^3(b(z)-b(x))\,dz,\\
+ V_P(x)&=\mu-12\lambda(c_a-P(x,x))+b_a
+                  -96\lambda^2\int_\Lambda P(x,z)^3\,dz .
+ \end{split}
+\]
+With $t=0$ for $H$ and $t(s)=k m_s/a^3$ on $S_a$, zero elsewhere,
+for $G_k$, we have
+\begin{equation}\label{eq:surface-skeleton}
+ (-\Delta-J_P+1+V_P+t)P(\cdot,y)\le a^{-3}\one_{\{y\}}
+ \quad\text{on }\Lambda,\qquad y\in\Lambda .
+\end{equation}
+The Laplacian uses zero extension for $P$. This is \cite[(4.5)]{J}
+with the nonnegative remainder discarded. Indeed the equation of motion
+has the additional term $4\lambda\E[\phi_x^3\phi_y]$ on its left,
+and \cite[Lemma~4.2]{J} gives
+\[
+ 3P(x,x)P(x,y)-\E[\phi_x^3\phi_y]
+ \le 24\lambda\int_\Lambda P(x,z)^3P(z,y)\,dz .
+\]
+That lemma concerns finite ferromagnetic graphs with arbitrary site
+quadratic coefficients, so it applies to both laws.
+
+Uniformly in $k\ge0$,
+\begin{equation}\label{eq:surface-potential}
+ 1+V_P(x)\ge -C/\rho(x).
+\end{equation}
+First, $\int_\Lambda P(x,z)^3\,dz\le\int_{a\Z^3}C_a^3+C$.
+Indeed $P\le G\le C_a+C$ on shortest displacements by
+Lemma~\ref{lem:pair}, and the square of $(|x-z|+a)^{-1}$ has bounded
+integral on this torus. This cancels the divergent part against $b_a$.
+For $d(x)\le 16a$ use $c_a\le C/a$. Otherwise take a lattice cube
+centred at $x$ of radius $\delta$ comparable to $\min(d(x),\delta_0)$,
+with $\delta\le d(x)/4$ and $\delta_0$ fixed sufficiently small.
+The cube misses $S_a$. Setting the remaining spins to zero gives
+a lower bound on $P(x,x)$, keeping the diagonal terms of the crossing
+edges. By \cite[Lemmas~4.1(iii) and 4.3]{J} this lower bound is
+at least $c_a-C/\delta$. Here and below we use those cube estimates
+with zero extra mass and with $a\le\delta$, as allowed in Lemma~4.3
+there, for arbitrary real $\mu$.
+
+\begin{lemma}\label{lem:surface-collar}
+The function $U(x)=\int H(x,z)w(z)\,dz$ satisfies $U(x)\le C\rho(x)$.
+\end{lemma}
+\begin{proof}
+For $a\le u\le r$ and small $r$, the volume of lattice sites in
+a ball of radius $r$ with $d\le u$ is at most $Cr^2u$. Enlarge
+the ball and the tube by the radii of the lattice cells and use normal
+coordinates on the compact $C^2$ surface. Summing over dyadic distances
+to the surface and adding the region $d>r$ gives
+$\int_{B(x,r)} w\,dz\le Cr^{3-3/4}$. Thus $U\le C$ by
+$H\le G$ and summation over dyadic distances from $x$.
+
+Write $\mathcal L=-\Delta-J_H+1+V_H$. By
+\eqref{eq:surface-skeleton}, $\mathcal LU\le w$ on the free sites.
+Take $b(x)=p(\min(d(x),r_0))$, with $p(r)=r-r^{5/4}$ and $r_0>0$
+small enough that $p'\ge1/2$ up to $r_0$ and the signed distance has
+bounded second derivatives in that tube. For $2a<d(x)<r_0/2$,
+\[
+ -\Delta b(x)\ge c\,d(x)^{-3/4}-C .
+\]
+In fact, each centred second difference is the average of the second
+derivative along its coordinate segment with probability density
+$(a-|u|)/a^2$ for $|u|\le a$. The distance on each segment lies
+between $d(x)/2$ and $3d(x)/2$. The terms with $p'$ are bounded,
+and in those with $-p''(r)=5r^{-3/4}/16$ the sum of the averages
+of $(\partial_i d)^2$ is $1+O(a)$, since $|\nabla d|=1$ there.
+Also $|J_H b|\le C$ by the Lipschitz bound and the integrability
+of $|x-z|/(|x-z|+a)^3$. By \eqref{eq:surface-potential},
+$(1+V_H)b\ge-C$. Hence $\mathcal L b\ge c'w$ on a smaller fixed
+collar of free sites. In this calculation we use the actual nonnegative
+values of $b$ on the pinned sites in the Laplacian.
+
+Outside the collar $U\le M b$ for fixed large $M$, including the
+pinned sites. If the maximum $m$ of $U/b$ over free sites exceeds
+$M>1/c'$, then $U-mb\le0$ everywhere with equality at a free
+site in the collar. At this site $\mathcal L(U-mb)\ge0$ by the signs
+of the off-diagonal coefficients, whereas $\mathcal L(U-mb)\le
+(1-mc')w<0$. This proves the claim without a sign assumption on $1+V_H$.
+\end{proof}
+
+\subsection{The surface with an added mass}
+
+\begin{lemma}\label{lem:surface-rows}
+There are $k_0,C,c,\eta>0$ such that for $k\ge k_0$ and all
+sufficiently small $a$ depending on $k$, we have, for $s,t\in S_a$,
+\begin{align}
+ \chi_k(s):=\int_{S_a}G_k(s,t)\,d\sigma_a(t)
+      &\le k^{-1}(1+C k^{-1/2}),\label{eq:surface-row}\\
+ G_k(s,t)&\ge\frac c{|s-t|+a}
+       \quad\text{if }|s-t|+a\le\eta/k .\label{eq:surface-lower}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the first estimate we improve \eqref{eq:surface-potential}.
+Differentiating the pair function with respect to the surface penalty
+and using the Lebowitz four-point inequality \cite{Lebowitz,GS} gives
+\begin{equation}\label{eq:surface-lebowitz}
+ 0\le G(x,y)-G_k(x,y)
+ \le k\int_{S_a}G(x,s)G(s,y)\,d\sigma_a(s).
+\end{equation}
+Indeed the integrand in the negative derivative at parameter $u$
+is $\frac12\Cov_u(\phi_x\phi_y,\phi_s^2)$, bounded by
+$G_u(x,s)G_u(s,y)$. The same estimate holds in a cube with zero pins,
+with the sum over the surface sites in that cube.
+For $y=x$, Lemma~\ref{lem:pair} and the surface ball bound give
+$G(x,x)-G_k(x,x)\le C k(1+|\log\rho(x)|)$ by dyadic summation,
+since $|x-s|+a\ge(d(x)+a)/3$. Using $G(x,x)\ge c_a-C$
+and the cubic integral bound as before, we find
+\[
+ (1+V_{G_k})_-\le C\min\{\rho^{-1},k(1+|\log\rho|)\}
+                 \le C\sqrt{k}\,w .
+\]
+The last bound follows by the geometric mean.
+
+Integrate \eqref{eq:surface-skeleton} in $x$ with $P=G_k$ and $y=s$.
+The Laplacian integrates to zero by periodicity, and $J_P$ by symmetry.
+The extra mass contributes exactly $k\chi_k(s)$, so
+\begin{equation}\label{eq:surface-integrated}
+ k\chi_k(s)\le 1+C\sqrt{k}\int G_k(x,s)w(x)\,dx .
+\end{equation}
+On $S_a$ the last integral is at most $C a^{1/4}\chi_k(s)$ since
+$m_t\ge c a^2$. For $x\notin S_a$ the Simon--Lieb inequality in
+the form of \cite[Lemma~8.2]{J} gives
+\[
+ G_k(x,s)\le
+ \sum_{\substack{u\notin S_a,\ t\in S_a\\u\sim t}}
+ H(x,u)\,a\,G_k(t,s).
+\]
+The edge coefficient is $a$. Integrating against $w(x)\,dx$ replaces
+$H(x,u)$ by $U(u)\le Ca$, by Lemma~\ref{lem:surface-collar} since
+$d(u)\le3a$. There are at most six such edges per $t$. Thus this part
+too is at most $C\chi_k(s)$. Absorbing it in
+\eqref{eq:surface-integrated} proves \eqref{eq:surface-row}.
+
+For \eqref{eq:surface-lower} let $r=|s-t|+a\le\eta/k$, with
+$\eta<1/4$. Put zero pins outside a cube centred at $s$ of lattice
+radius between $1/k$ and $2/k$. By monotonicity we can estimate the
+resulting pair function from below. At penalty zero it is at least
+$c_0/r-Ck$ by \cite[Lemmas~4.1(iii),(iv) and 4.3]{J}.
+For the loss in \eqref{eq:surface-lebowitz}, bound the two unpenalized
+cube kernels from above by $G$. In the region $|s-z|\le 2r$, one of
+$|s-z|+a,|t-z|+a$ is at least $r/2$ and the reciprocal of the other
+has integral at most $Cr$ against $d\sigma_a(z)$ there. Outside, the
+two distances are comparable and each dyadic annulus costs at most a
+constant before multiplication by $k$. Thus the loss is at most
+$Ck(1+\log(1/(kr)))$. Taking $\eta$ small gives
+\eqref{eq:surface-lower}, since $u(1+\log(1/u))$ tends to zero at zero.
+\end{proof}
+
+\subsection{From all the pins to finitely many averages}
+
+\begin{proof}[Proof of Proposition~\ref{prop:predict}]
+We take real cylinders, treating real and imaginary parts separately
+if needed. The set $S_a$ separates the two sides for nearest-neighbour
+edges. For small $a$ the tests in $F_a$ see only interior free sites.
+Thus $f_a$ is computed in the same interior region in every enclosing
+volume. We use the everywhere defined version obtained by integrating
+at the prescribed pins.
+
+We first bound the sensitivity to these pins. We use twice the following
+observation from \cite[Section~10.2, (10.5)]{J}. For an associated law and
+a function $B$ with $|\partial_x B|\le b_x$ in spin coordinates,
+\[
+ |\Cov(B,\phi_y)|\le\sum_x b_x\Cov(\phi_x,\phi_y),\qquad
+ \Var B\le\sum_{x,y}b_x b_y\Cov(\phi_x,\phi_y).
+\]
+Indeed $\sum b_x\phi_x\pm B$ are increasing. The laws given all
+pins, or given all noisy observations below, are associated by
+\cite{FKG}. Their covariances are bounded entrywise by the zero-field
+pair functions with the same quadratic coefficients and with any pins
+set to zero, by the Ding--Song--Sun inequality
+\cite{DSS} in the form \cite[Proposition~2.4]{BD}. The extra diagonal
+terms can be included in the matrix there. The fields induced by
+the observations or by the pins may have either sign.
+
+Since $|\partial_x F_a|\le C_F a^3$, differentiation at pin $s$
+gives
+\[
+ |\partial_s f_a|
+ \le a\sum_{\substack{u\sim s\\u\notin S_a}}
+       |\Cov(F_a,\phi_u\mid\phi_{S_a})|
+ \le C_F a\sum_{\substack{u\sim s\\u\notin S_a}} U(u)
+ \le C_F m_s .
+\]
+Here $w\ge1$ and we used Lemma~\ref{lem:surface-collar}.
+All differentiations under the finite-volume integrals are justified
+by quartic tails on compact parameter sets.
+
+Work in $\mathcal H=L^2(S_a,\sigma_a)$, with norm $\|\cdot\|$.
+Thus $|(\nabla f_a)_s|\le g_s=C_F$ and $\|g\|\le C'_F$.
+Add independent centred Gaussians of variances $(k m_s)^{-1}$ to
+the spins on $S_a$, writing $Y$ for the resulting vector. Its density
+$p$ is proportional to $\E\exp(-k\|y-\phi_{S_a}\|^2/2)$.
+The covariance kernel $C_y$ of the pinned coordinates given $Y=y$
+satisfies $0\le C_y(s,t)\le G_k(s,t)$. With kernels acting against
+$d\sigma_a$,
+\[
+ -D^2\log p(y)=k\,\mathrm{Id}-k^2 C_y .
+\]
+As in \cite[Proposition~10.2]{J}, for every $v\in\mathcal H$ we obtain
+\begin{equation}\label{eq:surface-hessian}
+ \langle v,-D^2\log p(y)v\rangle
+ \ge -C\sqrt{k}\,\|v\|^2
+ +\frac{k^2}{4}\iint G_k(s,t)(v_s-v_t)^2\,d\sigma_a(s)d\sigma_a(t).
+\end{equation}
+Indeed the diagonal part after expanding the difference form for $C_y$
+contains $k-k^2\chi_k(s)\ge-C\sqrt{k}$ by \eqref{eq:surface-row}.
+It also contains the row integral of $k^2(G_k-C_y)$. Symmetrizing
+its contribution and using $2(v_s^2+v_t^2)\ge(v_s-v_t)^2$ gives
+the missing difference form with coefficient $k^2/4$.
+
+Choose patches of diameter at most $\eta/(2k)$ and area at least
+$c/k^2$. For example take a maximal $\ell$-separated net with
+$\ell=\eta/(10k)$, reserve disjoint surface balls about its points
+of radii in $(\ell/4,\ell/3)$, and assign the remainder in order to
+covering balls of radii in $(\ell,2\ell)$. Choose all radii with
+area-null boundaries. The lower area bound follows from local graphs.
+For fixed $k$ and small $a$, each $B_a$ has mass at least $c'/k^2$
+by convergence of the surface measures, and $|s-t|+a\le\eta/k$
+within $B_a$. Let $\Pi$ be orthogonal projection onto the patch
+constants. For $\Pi v=0$ the double integral in
+\eqref{eq:surface-hessian} is at least
+\[
+ c k\sum_B 2\sigma_a(B_a)\int_{B_a} v_s^2\,d\sigma_a(s)
+ \ge c' k^{-1}\|v\|^2
+\]
+by \eqref{eq:surface-lower}. Hence for large $k$ the Hessian on
+each fibre of $\Pi$ is bounded below by $c''k\,\mathrm{Id}$.
+
+Let $e(y)=\E[f_a\mid Y=y]$. The sensitivity bounds above and the
+row bound of Lemma~\ref{lem:surface-rows} give, as in
+\cite[Lemma~10.3]{J},
+\[
+ \Var(f_a\mid Y=y)\le\langle g,G_k g\rangle\le 2\|g\|^2/k,\qquad
+ |(\nabla e(y))_s|=k|\Cov(f_a,\phi_s\mid Y=y)|\le k(G_k g)_s .
+\]
+Here the symmetric nonnegative kernel has operator norm at most its
+largest row sum, so $\|\nabla e(y)\|\le 2\|g\|$.
+Conditional on $\Pi Y$, the density on its fibre is proportional
+to the restriction of $p$. By the Brascamp--Lieb inequality \cite{BL},
+$\Var(e(Y)\mid\Pi Y)\le 4\|g\|^2/(c''k)$. The two variance bounds
+therefore give
+\[
+ \E\big|f_a-\E[f_a\mid\Pi Y]\big|^2\le C_F/k .
+\]
+
+In patch coordinates $\Pi Y$ is $Z_a+N_a$ with independent noise
+entries of variances $1/(k\sigma_a(B_a))$. Write $q_a$ for the density
+of $N_a$. Since $\E[F_a\mid\phi_{S_a},N_a]=f_a$, the last predictor
+is $R_a(Z_a+N_a)$, where
+\[
+ R_a(z)=\frac{\E[F_a q_a(z-Z_a)]}{\E[q_a(z-Z_a)]},\qquad
+ A_{a,k}(z)=\int R_a(z+n)q_a(n)\,dn .
+\]
+Averaging out the noise and applying Jensen's inequality proves
+\eqref{eq:predict}. For fixed $k$, define $A_k$ by the same two
+formulas with $(F,Z)$ under $T_L^h$ and noise variances
+$1/(k\sigma(B))$. Lemma~\ref{lem:trace} gives joint convergence of
+$(F_a,Z_a)$, and the noise covariances converge to a positive definite
+one. Thus the numerator and denominator converge locally uniformly
+by the uniform gradient bounds on the Gaussian densities. The limiting
+denominator is strictly positive. Since $|R_a|\le\|F\|_\infty$ and
+the noise tails are uniformly tight, $A_{a,k}\to A_k$ locally uniformly.
+Tightness of $Z_a$ then gives the first limsup bound.
+
+Finally let $B$ be a bounded continuous cylinder of trace smears
+and $B_a$ its lattice version on $S_a$. Then
+\[
+ \big|\E_{T_L^h}[(F-A_k(Z))B]\big|
+ =\lim_{a\to0}\big|\E_{T_{a,L}^h}[(f_a-A_k(Z_a))B_a]\big|
+ \le (C_F/k)^{1/2}\|B\|_{L^2(T_L^h)} .
+\]
+Here we used joint convergence and the conditional mean identity.
+Density in the trace $L^2$ proves the other bound.
+\end{proof}
+
+\section{The common conditional laws}\label{sec:transfer}
+
+For fixed $D$ choose a reference torus large enough to contain
+$\overline D$ with a buffer in one chart. Let $K_D$ be a regular
+conditional law of $X|_D$ given $\gamma_S X$, $S=\partial D$, under
+$T_L^h$. We use the Borel spaces of distributions, with countably
+many determining smooth tests. Equivalently one may use the local
+Sobolev spaces for the field and a countable system of trace
+coordinates. These are standard Borel spaces. All trace averages
+below are measurable functions of those coordinates, using the
+approximation of Lemma~\ref{lem:trace}.
+
+\begin{proposition}\label{prop:transfer}
+The choice of $K_D$ is independent of the enclosing reference torus
+up to common trace null sets. For each $D$ it gives the conditional
+law in $D$ given the open exterior, both on enclosing reference tori
+(also under any subsequential limit on another fixed even side
+containing the same buffered chart) and
+under every local limit of the uncut box laws with mixtures of
+admissible boundary conditions. Local limits on lattice tori with
+side tending to infinity and mesh tending to zero also satisfy these
+equations. The resampling kernels are consistent
+almost surely for each nested pair. The class of box limits is
+nonempty and equals the class of locally normal solutions of these
+conditional equations.
+\end{proposition}
+
+\begin{proof}
+\emph{Local domination and existence.}
+For a bounded open observation region with a fixed buffer,
+compare the lattice law to a fixed enclosing torus by
+Corollary~\ref{cor:local}. We may use a slightly larger region to
+include any smooth cutoff used in restricting the field. The torus
+laws converge by Proposition~\ref{prop:torus}. The comparison gives
+tightness on the observation region: apply it to the complement of
+a compact set for the reference family, discarding a finite initial
+segment if necessary. Use a countable exhaustion and smooth cutoffs
+equal to one on successive members to obtain local tightness in
+$H^{-3}_{\rm loc}$. In particular a sequence of exhausting boxes
+with zero boundary values and mesh tending to zero has a subsequential
+limit. The same tightness argument applies in expanding charts of
+lattice tori with side tending to infinity.
+
+For a convergent sequence of boxes with arbitrary admissible boundary
+mixtures or of growing lattice tori, denote its laws by $P_a$ and the
+limit by $P$. We also allow
+a second fixed enclosing torus in place of this sequence when working
+in a common chart. Passing \eqref{eq:local} and its reverse to the limit
+on bounded continuous tests and then to Borel sets gives, locally,
+\begin{equation}\label{eq:domination}
+ C^{-1} T_L^h\le P\le C T_L^h .
+\end{equation}
+The constant can depend on the buffered region. The comparison also
+holds for any boundary trace read there. In comparing two tori, one
+can translate the chart by lattice periods or lattice translations
+and use the same representatives for the points of the domain on
+each mesh. Only a neighborhood of $\overline D$ needs a common chart.
+
+\emph{Joint convergence of the observations.}
+For any fixed patch partition of Proposition~\ref{prop:predict}, we
+have joint convergence of the bulk field and $Z_a$ under $P_a$ to
+the bulk field and $Z$ under $P$. Indeed replace the patch averages
+by smooth bulk smears in a fixed neighborhood of $S$. For each
+positive error threshold the probabilities of larger errors in this
+replacement tend to zero, first in upper limit as $a\to0$, then as
+the smears approach the surface. This follows for the reference from
+Lemma~\ref{lem:trace} and for $P_a$ by \eqref{eq:local} applied to
+the error events. The limiting replacements converge in probability
+by \eqref{eq:domination}. At each fixed smoothing the assertion is
+bulk convergence. This also identifies one and the same trace from
+either open side. In particular it is measurable from the exterior.
+
+\emph{Conditioning.}
+Use a bounded smooth interior cylinder $F$ as in
+Proposition~\ref{prop:predict} and a bounded continuous cylinder
+$H$ with tests compactly supported in the open exterior. Write $H_a$
+for its lattice version. The separating sites $S_a$ lie between the
+two supports for small $a$. Conditional on these sites the distribution
+of the interior free spins is the same in every enclosing lattice
+volume. This remains true on mixing over remote boundary values.
+Consequently
+\[
+ \E_{P_a}[(F_a-f_a)H_a]=0 .
+\]
+For fixed $k$ apply \eqref{eq:local} in a neighborhood of $S$ to
+$|f_a-A_k(Z_a)|^2$, which is uniformly bounded. The two estimates
+of Proposition~\ref{prop:predict}, the second transferred by
+\eqref{eq:domination}, give
+\[
+ \begin{split}
+ \limsup_{a\to0}\E_{P_a}|f_a-A_k(Z_a)|^2 &\le C_F'/k,\\
+ \E_P|K_DF(\gamma_S X)-A_k(Z)|^2 &\le C_F'/k .
+ \end{split}
+\]
+Here the comparison region is fixed independently of $k$. Joint
+convergence applies to $A_k(Z_a)H_a$ by bounded continuity. The
+Cauchy--Schwarz inequality, followed by $k\to\infty$, gives
+\begin{equation}\label{eq:DLR-test}
+ \E_P[F H]=\E_P[K_DF(\gamma_S X)H].
+\end{equation}
+On a second fixed torus the exterior tests can use the whole open
+exterior there, since only the prediction error was compared in
+the chart. A countable determining algebra and the monotone class
+theorem give the asserted conditional law. Conditioning once more
+on the trace proves independence of the choice of torus.
+
+\emph{Gluing and consistency.}
+A smooth test across $S$ can be cut into two smooth tests on the
+open sides up to a remainder bounded uniformly and supported in a
+shrinking collar. The field on the remainder tends to zero in
+probability on the reference torus. At $h=0$ the second moment
+is bounded by a constant times the collar volume, by the bounded
+row integrals in Lemma~\ref{lem:pair} and lower semicontinuity
+at each fixed collar width. For fixed $h$ use absolute continuity
+on the torus.
+Local normality transfers the assertion. Thus the two open
+restrictions determine the full field almost surely. More explicitly,
+take a countable determining family of tests and a common subsequence
+of collar widths giving almost sure reconstruction on the reference
+chart. This produces a measurable gluing map on pairs of restrictions,
+extended arbitrarily on failure, since the image of the field space
+under its determining coordinates is Borel. For a global field apply
+this construction near $S$ and retain the given restrictions away
+from $S$ by a smooth partition of unity.
+
+Write $R_D$ for resampling with $K_D$ and this gluing map. Under a
+law satisfying the conditional equations and locally normal, the
+joint law of the retained and resampled restrictions is the original
+one. Hence $R_D$ acts on bounded Borel functions as conditional
+expectation given the open exterior of $D$. For $D\subset E$ these
+exterior sigma fields are nested in reverse order. Both compositions
+$R_E R_D$ and $R_D R_E$ therefore equal $R_E$ almost surely by the
+tower property. Equality as kernels follows on a countable determining
+class. These assertions are for each fixed pair, with no simultaneous
+exceptional set required for all domains.
+
+\emph{Approximation of a locally normal solution.}
+Let $P$ be such a solution and take balls $D_n$ containing the closed
+cubes $\overline Q_{2n}$. Fix $n$ and use a reference torus enclosing
+$\overline D_n$. The law of its boundary trace under $P$ has a density
+$q$ relative to the reference trace law, by local normality in a
+larger chart. The law of the field in $D_n$ under $P$ is therefore
+the restriction of $q(\gamma_{\partial D_n}X)\,T_L^h$, by the common
+conditional law. Approximate $q$ in $L^1$ of the reference trace law
+by a bounded nonnegative continuous function of finitely many trace
+coordinates, normalized to have integral one. This is possible by
+conditional expectation on increasing finite coordinate sets and
+density of bounded continuous functions in finite-dimensional
+$L^1$. The corresponding error for the entire interior law in total
+variation can be made less than $1/n$.
+
+Use the same function of the weighted lattice trace smears on
+$(\partial D_n)_a$ to tilt $T_{a,L}^h$, dividing by its expectation.
+The normalizer tends to one and the tilted laws converge on interior
+tests by Lemma~\ref{lem:trace}. At fixed $n$ and small $a$ the weight
+is measurable outside $Q_n$. The probability of any inadmissible
+spin among the nearest exterior neighbors of $Q_n$ tends to zero
+by Lemma~\ref{lem:cut} and boundedness of this fixed weight.
+Condition the tilted law on admissibility there. Given the values
+of those neighbors, the law in $Q_n$ is exactly the uncut box law
+with those pins, since both the tilt and the extra conditioning
+are exterior. This supplies a mixture of admissible boundary data.
+
+Finally choose successively smaller dyadic meshes so that the errors
+at this last approximation tend to zero on the first $n$ tests of
+a countable determining family of bounded cylinders, taking only
+tests supported in $Q_n$. Every fixed test is eventually included.
+Local tightness proved above upgrades this diagonal approximation to
+local convergence to $P$. This argument uses mixtures and does not
+assert approximation by a single deterministic choice of pins.
+\end{proof}
+
+\section{Uniqueness from the cost of changing the boundary}\label{sec:unique}
+
+We prove a local estimate for arbitrary signs on the remote boundary.
+The covariance bound needed for concentration will only be used in a
+periodic system with a field of one sign, or with bounded zero-field
+susceptibility. We continue to take $a\to0$ at fixed physical distances
+before letting those distances grow.
+
+\begin{proposition}\label{prop:unique}
+Suppose $h\ne0$ or \eqref{eq:susc} holds. For integer $R$ sufficiently
+large put $P_s^\pm$ equal to the \emph{cut} laws in $Q_s$ with pins
+$\pm1/a$ on the nearest exterior neighbors, at the given $\mu,h$.
+For all sufficiently small $a$ depending on $R$,
+\begin{equation}\label{eq:influence}
+ 0\le \E_{P_{4R}^+}\phi_x-\E_{P_{4R}^-}\phi_x
+ \le C R^{-1/2},\qquad x\in Q_R .
+\end{equation}
+The constant is independent of $R$. All infinite-volume local limits in
+Proposition~\ref{prop:transfer} coincide.
+\end{proposition}
+
+\begin{proof}
+\emph{A boundary comparison.}
+Write $T=T_{a,8R}^h$ for the uncut torus and $\widehat T$ for its cut
+version. The sites of $Q_R$ adjacent to its complement are covered
+by $O(R^2)$ cubes of side $1/4$ a distance at least $1/4$ from the
+exterior neighbors of $Q_{2R}$. By Proposition~\ref{prop:comparison}
+their joint law under either $P_{2R}^\pm$ has density at most
+$\exp(CR^2)$ relative to their law under $\widehat T$. Indeed the former
+is obtained by conditioning $\widehat T$ on the pins of $Q_{2R}$.
+The remaining spins of $Q_R$ have exactly the same conditional law
+given this inner layer. Also $d\widehat T/dT\le2$ for $a$ sufficiently
+small at fixed $R$, by Lemma~\ref{lem:cut}. Thus
+\begin{equation}\label{eq:entropy}
+ P_{2R}^\pm|_{Q_R}\le 2\exp(CR^2)T|_{Q_R}.
+\end{equation}
+The layer reduces the cost from order $R^3$ to order $R^2$ in the logarithm.
+
+\emph{A uniform bound on the periodic mean.}
+We give details since the constant in Lemma~\ref{lem:pair} can depend
+on the side. In the uncut periodic law at a fixed field $u\ge0$, let
+$m(u)$ be the mean at any site. For $a$ small, $0\le m(u)\le C_u$
+uniformly in $R$. To see this, first bound the second moment $B$ at a
+site by integration by parts as in Lemma~\ref{lem:cut}. Translation
+invariance and Cauchy--Schwarz give
+$4\lambda B^2\le a^{-3}+Ca^{-1}B+u\sqrt B$, hence $B\le C_u a^{-3/2}$.
+Condition a small cube of fixed dyadic radius about the site on its
+nearest exterior neighbors. The contribution to the mean from
+inadmissible values is $o(1)$ by Cauchy--Schwarz,
+Lemma~\ref{lem:cut} and the $O(a^{-2})$ size of this layer.
+Otherwise the conditional mean is at most that with all pins $1/a$,
+by association. At zero bulk field the latter is bounded by
+\cite[Proposition~4.8]{J}. Raising the field from zero to $u$ adds at
+most $u$ times the integrated pair function at the center of the cube
+with zero pins and zero field, by \cite[Proposition~2.4]{BD}. This is
+bounded uniformly in $a$ by \cite[Lemmas~4.1 and 4.3]{J}, taking the
+cube sufficiently small. This proves the claim.
+
+\emph{Concentration on the torus.}
+Put $M=\int_{Q_R}\phi_x\,dx$. We claim that for some $s_0>0$
+independent of $R$,
+\begin{equation}\label{eq:conc}
+ \log\E_T\exp\big(s(M-\E_T M)\big)\le C s^2 R^3
+ \qquad (|s|\le s_0).
+\end{equation}
+If $h>0$ take $s_0=h/2$. At field $g=h+s\one_{Q_R}$ write
+$\E_g,\Cov_g$ for the uncut torus expectation and covariance.
+By the GHS inequality \cite{GHS,EMN,GS} the function
+$t\mapsto\E_{tg}\phi_x$ is concave for $t\ge0$. It vanishes at zero
+and at one is at most $m(3h/2)$ by association. Taking its derivative
+at one and using the nonnegativity of the covariances gives
+\[
+ \frac h2\int\Cov_g(\phi_x,\phi_y)\,dy
+ \le\int g_y\Cov_g(\phi_x,\phi_y)\,dy
+ \le \E_g\phi_x\le C_h .
+\]
+Consequently $\Var_g M\le C R^3$, which yields \eqref{eq:conc} by
+two integrations in $s$. Spin reversal covers $h<0$. At $h=0$ with
+\eqref{eq:susc}, covariance comparison with the zero-field law gives
+the variance bound for every $s$.
+
+\emph{From a spatial average to a point.}
+By Jensen's inequality and \eqref{eq:entropy}--\eqref{eq:conc},
+\[
+ s(\E_{P_{2R}^\pm}M-\E_T M)\le CR^2+\log 2+C s^2 R^3 .
+\]
+Use $s=R^{-1/2}$ for plus and $s=-R^{-1/2}$ for minus, add, and
+divide by $a^3\#Q_R$. The spatial average over $z\in Q_R$ of
+$\E_{P_{2R}^+}\phi_z-\E_{P_{2R}^-}\phi_z$ is at most $C R^{-1/2}$.
+For any $x,z\in Q_R$, the cube $Q_{2R}(x-z)$ lies in $Q_{4R}$.
+In the cut laws on the larger cube, condition on the exterior neighbors
+of that smaller cube. The data lie between the two extremal pins.
+Monotonicity and translation give
+\[
+ 0\le \E_{P_{4R}^+}\phi_x-\E_{P_{4R}^-}\phi_x
+ \le \E_{P_{2R}^+}\phi_z-\E_{P_{2R}^-}\phi_z .
+\]
+Averaging in $z$ proves \eqref{eq:influence}.
+
+\emph{Comparison across different meshes.}
+A real bounded smooth cylinder $F$ with bounded first derivatives on
+fixed compactly supported smears satisfies
+$|\partial_{\phi_x}F_a|\le a^3 b_x$ with $b$ uniformly bounded,
+nonnegative and supported in that compact set, now inside $Q_R$.
+The functions $\int b_x\phi_x\,dx\pm F_a$ are increasing. Every
+cut law on $Q_{4R}$ with admissible pins lies between the two extreme
+laws in stochastic order, also for mixtures. Comparing each with the
+upper law and using \eqref{eq:influence} shows that the expectations
+of $F_a$ for any two such laws differ by at most $C_F R^{-1/2}$.
+
+In each growing uncut box, condition first outside $Q_{4R}$. Discard
+inadmissible values on its adjacent layer and impose the cut in $Q_{4R}$
+with total error $o(1)$ at fixed $R$ by Lemma~\ref{lem:cut}. Make the
+same comparison with the torus of side $16R$, now taking $R$ through
+powers of two. By
+Proposition~\ref{prop:torus} this torus has a unique mesh limit.
+Every subsequential box limit therefore differs in expectation of $F$
+from $T_{16R}^h$ by at most $C_F R^{-1/2}$, even when the subsequences
+use disjoint sets of meshes. Letting $R$ tend to infinity proves
+uniqueness on a determining class.
+\end{proof}
+
+\section{The phase boundary at zero field}\label{sec:phase}
+
+We now set $h=0$. In studying the relaxation time on tori, Zhao
+\cite{Zhao} obtained static bounds on both sides of a critical bare
+mass and an estimate of the effect of a distant field at criticality.
+We use these results to locate the transition for the conditional
+equations \eqref{eq:dlr}. Two issues are the uniformity in the volume
+in \eqref{eq:susc} and the range of boundary values for which the
+critical estimate is available.
+
+\begin{theorem}\label{thm:phase}
+For every $\lambda>0$, $\mu_c$ is real and \eqref{eq:susc} holds
+exactly for $\mu>\mu_c$. In the remainder of this theorem let $h=0$.
+There is a unique locally
+normal DLR state if and only if $\mu\ge\mu_c$. For $\mu<\mu_c$
+there are at least two translation-invariant such states with
+opposite nonzero means.
+
+At $\mu=\mu_c$ let $f,g$ be nonnegative smooth compactly supported
+tests of integral one and put $g_z(x)=g(x-z)$. In the unique state,
+for all sufficiently large $R=|z|_\infty$,
+\begin{equation}\label{eq:phasepower}
+ c R^{-3/2}\le \E[X(f)X(g_z)]\le C R^{-1}.
+\end{equation}
+In particular the integral of this covariance over translations is
+infinite.
+\end{theorem}
+
+\subsection{The lattice inputs and the mass convention}
+
+Write $u=4\lambda$ for the coupling denoted by $g$ in \cite{Zhao}.
+In the physical spin coordinates of that paper the quartic coefficient
+is $u/4$ and the bare quadratic coefficient is $b/2$. The counterterm
+$a_\epsilon(1)$ of \cite[(3.2)]{Zhao} with $\epsilon=a$ is
+\[
+ B_a=-3u c_a+6u^2\int C_a^3=-12\lambda c_a+b_a .
+\]
+Thus $b=1+\mu+B_a$. Let $b_c(a)$ be the infimum of the bare masses
+with summable infinite-volume free two-point function, at this mesh.
+Put
+\[
+ d_a=b_c(a)-B_a-1 .
+\]
+The numbers $d_a$ are bounded by \cite[Proposition~2 and (6.2)]{Zhao},
+which compare $b_c(a)$ first to the counterterm at a large fixed
+reference mass and then to $B_a$. We use the lattice results there at
+general $u>0$ before the dilation in Section~6 of that paper.
+
+At fixed $a,L$ write $S_b(x)=\E[\phi_0\phi_x]$ on the torus,
+$\chi(b)=\int S_b(x)\,dx$ and $V_L(b)=\chi(b)/L^3$, the second
+moment of the spatial mean. We recall the following estimates, with
+constants uniform when $|b-b_c(a)|$ stays bounded. For each fixed
+$\tau>0$, by \cite[(3.1), (3.13)]{Zhao},
+\begin{align}
+ \chi(b)&\le C_\tau &&(b\ge b_c(a)+\tau),\label{eq:phasehot}\\
+ V_L(b)&\ge c_\tau &&(b\le b_c(a)-\tau),\label{eq:phasecold}\\
+ cL^{3/2}&\le\chi(b_c(a))\le CL^2 .\label{eq:phasecrit}
+\end{align}
+Here $L$ is sufficiently large and then $a$ sufficiently small
+\emph{depending on $L$}, as specified on p.~3 of \cite{Zhao}.
+In contrast, the finite-grid inequality \cite[(2.5)]{Zhao} gives
+for every $\tau>0$
+\begin{equation}\label{eq:phasederiv}
+ \tau\le\frac1{\chi(b)}+\frac{Cu}{\sqrt{\chi(b)}}
+       +3u\big(V_L(b-\tau)-V_L(b)\big).
+\end{equation}
+
+We also need two critical estimates. Write $G_*$ for the infinite
+free pair at $b_c(a)$ and $A_r=r^{-3}\int_{|x|_\infty\le r}G_*(x)\,dx$.
+By \cite[Proposition~2, (3.3)]{Zhao},
+\begin{equation}\label{eq:phasepair}
+ G_*(x)\asymp A_{|x|_\infty\vee a},\qquad
+ A_r\asymp r^{-1}\ (a\le r\le1),\qquad
+ c r^{-3/2}\le A_r\le C/r\ (r\ge1).
+\end{equation}
+These estimates are uniform in the radius and fine mesh.
+By \cite[(3.9), p.~7]{Zhao}, at that same bare mass the mean at
+zero in the infinite free system with source
+$12aD_a\one_{\{|x|_\infty\ge r\}}$, $D_a=a^{-7/8}$, is at most
+$C\sqrt{A_r}$ for $r\ge1$. The source is in \emph{counting}
+coordinates, multiplying each spin without a factor $a^3$.
+
+\subsection{A fixed inner cube}
+
+Work on the torus at bare mass $b_c(a)$, and condition on the nearest
+exterior neighbors of $Q_R$, where $R$ is a large integer and $L\ge8R$.
+Call their data good if their absolute values are at most $D_a$.
+At zero field, as in Lemma~\ref{lem:cut}, the centered exponential
+moment at a site has variance proxy $Ca^{-3/2}$ since $b_c(a)\ge-C/a$.
+Thus the bad probability is at most
+\begin{equation}\label{eq:phasebad}
+ C(R/a)^2\exp(-c a^{-1/4}) .
+\end{equation}
+For good data, every conditional mean at $x\in Q_{R/2}$ satisfies
+\begin{equation}\label{eq:phaseboundary}
+ |\E[\phi_x\mid\text{data}]|\le C R^{-1/2}.
+\end{equation}
+Indeed, association and symmetry reduce the bound to pins $+D_a$.
+They induce a nonnegative counting source at most $6aD_a$ at each
+inner boundary site, at distance at least $R/3$ from $x$ for small
+$a$. Retaining the original diagonal of the Laplacian, restore the
+omitted sites and bonds and enlarge the source to $12aD_a$ everywhere
+at distance at least $R/3$ from $x$. This only increases the mean by
+Griffiths' inequalities. Free exhaustion and the distant-source estimate
+above give \eqref{eq:phaseboundary}.
+
+Let $Y$ be the spatial average in $Q_{R/2}$. Its conditional variance
+is at most $C/R$ for all data. In fact \cite[Proposition~2.4]{BD}
+bounds the conditional covariances by the zero-pin pair in $Q_R$,
+which is at most $G_*$ by Griffiths' inequalities. Integrate
+\eqref{eq:phasepair}. On the bad event use Cauchy--Schwarz with
+$\E Y^4\le C a^{-3}$ from the same site bound and Jensen's inequality.
+Averaging translates of $Y$ over the torus and using Jensen again gives
+\begin{equation}\label{eq:phasemean}
+ V_L(b_c(a))\le \E Y^2\le C/R+o(1)
+ \quad(a\to0\text{ at fixed }R),
+\end{equation}
+uniformly for \emph{all} $L\ge8R$. Only the fixed inner boundary is
+counted in \eqref{eq:phasebad}.
+
+\subsection{Identification of the threshold}
+
+For each sufficiently large fixed power of two $L$ and fixed $\mu$,
+$V_L(1+\mu+B_a)$ has a continuum limit by
+Proposition~\ref{prop:torus} and the bounded fourth moment of $X_a(1)$
+in its proof. Suppose $d_a$ had two different subsequential limits.
+Choose $\mu$ strictly between them. By
+\eqref{eq:phasehot}--\eqref{eq:phasecold} this same continuum second
+moment of the spatial mean would be at most $C/L^3$ and at least $c$
+for arbitrarily large powers of two $L$. This is impossible. This
+argument, as in \cite[Section~6.2]{Zhao}, proves convergence to a
+finite number $d$.
+
+At each such fixed $L$ the periodic laws for $\mu=d_a$ and $\mu=d$ approach
+each other in total variation. In fact the density of the former
+relative to the latter tends to one in $L^2$. With
+$Q_a=\int(\phi_x^2-c_a)\,dx$ put $D(t)=\E_d\exp(-tQ_a/2)$.
+As in the proof of Proposition~\ref{prop:torus}, $(\log D)'$ is
+bounded uniformly on compact intervals by Lemma~\ref{lem:pair}.
+For $t=d_a-d$ the squared norm of the density is
+$D(2t)/D(t)^2\to1$. This also transfers second moments of fixed
+smears by their bounded fourth moments. In particular
+\eqref{eq:phasecrit} yields a limiting susceptibility at $\mu=d$
+of at least $cL^{3/2}$. Thus \eqref{eq:susc} fails at $d$ and by
+monotonicity at smaller masses.
+
+For $\mu>d$ fix $\tau=(\mu-d)/2$. Then $b=1+\mu+B_a\ge b_c(a)+\tau$
+for small $a$. In \eqref{eq:phasederiv} the last term is at most
+$3u V_L(b_c(a))$ by Griffiths' inequalities. Choose $R$ large and
+then $a$ small in \eqref{eq:phasemean} to make this at most $\tau/2$
+for all $L\ge8R$. This bounds $\chi(b)$ uniformly there. The finitely
+many smaller even sides are covered by Lemma~\ref{lem:pair}. Hence
+$d=\mu_c$. The use of \eqref{eq:phasemean} is important here:
+\eqref{eq:phasehot} alone has the wrong order of quantifiers for
+\eqref{eq:susc}.
+
+\subsection{Uniqueness and correlations at the endpoint}
+
+Let $P$ be any locally normal DLR state at $\mu=d$. Let $F$ be a
+bounded smooth cylinder with bounded first derivatives, supported
+in $Q_{R/2}$ for all sufficiently large $R$. As in the converse in
+Proposition~\ref{prop:transfer}, choose a ball containing
+$\overline Q_{2R}$ and a fixed reference torus of side $L\ge8R$
+large enough to enclose the ball with a buffer.
+The interior law of $P$ can be approximated to any accuracy in total
+variation by weighting this reference law by a bounded nonnegative
+continuous function of finitely many trace smears on the sphere,
+normalized to have mean one.
+
+For fixed $R,L$ and weight, approximate both the weighted and the
+unweighted reference laws on the lattice at $\mu=d_a$. This is
+permitted by the preceding total variation comparison at fixed $L$
+and Lemma~\ref{lem:trace}. The lattice normalizer tends to one.
+The weight lies outside $Q_R$, so it leaves the conditional law
+given the exterior unchanged. Bad data have probability tending to
+zero under both laws by \eqref{eq:phasebad}. On good data the
+oscillation of the conditional expectation of $F_a$ is at most
+$C_F R^{-1/2}$: compare each conditional law to the one with pins
+$+D_a$ by the increasing functions $\int b_x\phi_x\,dx\pm F_a$
+of the proof of Proposition~\ref{prop:unique}, and use
+\eqref{eq:phaseboundary}. Consequently the weighted and unweighted
+continuum expectations differ by at most $C_F R^{-1/2}$. This bound
+is independent of the weight. Removing the approximation error and
+comparing two solutions to the same reference gives uniqueness as
+$R\to\infty$. In particular no estimate with pins $1/a$ at the
+critical bare mass is needed.
+
+The infinite-volume state is symmetric and is the local limit of the
+continuum zero-field reference tori as $L\to\infty$ through powers
+of two. Indeed one may approximate
+each fixed torus by sufficiently fine lattice tori on an increasing
+family of charts and apply Proposition~\ref{prop:transfer} and
+uniqueness. At $b=b_c(a)$, \cite[(3.12) and the following paragraph]{Zhao}
+give $|S_b(x)-G_*(x)|\le C A_L$ for $|x|_\infty\le L/10$, at fixed
+large $L$ and sufficiently small $a$. Integrate this estimate against
+the two smears in \eqref{eq:phasepower} at fixed large $R$, with
+$L$ sufficiently large relative to $R$ and the supports. By
+\eqref{eq:phasepair}, the convolution with $G_*$ is between
+$cR^{-3/2}$ and $C/R$ for small $a$, and the error is $O(1/L)$.
+First take $a\to0$ by the fixed-torus mass comparison. Then take
+$L\to\infty$. The latter passage of moments follows from uniform
+fourth moments of the two smears by \cite[Lemma~1.11]{PW} at the
+fixed mass $d$. This proves \eqref{eq:phasepower}.
+
+\subsection{Two states below the threshold}
+
+Fix $\mu<d$. Choose a sequence of tori with sides $L\to\infty$
+through powers of two and
+meshes tending to zero sufficiently fast for \eqref{eq:phasecold}
+to apply with $\tau=(d-\mu)/2$. By local tightness and
+Proposition~\ref{prop:transfer}, a subsequential limit $P$ is locally
+normal, DLR and symmetric. It is translation invariant, since each
+fixed translation can be approximated by lattice translations and
+translation is jointly continuous on local distributions.
+
+Let $f$ be as in Theorem~\ref{thm:phase}. Put
+$f_y(x)=f(x-y)$ and $f^{(n)}=n^{-3}\int_{[0,n]^3} f_y\,dy$.
+For each fixed $n$, averaging all lattice translates of
+$X_a(f^{(n)})$ on a sufficiently large torus gives the spatial mean
+times the lattice integral of $f^{(n)}$. Jensen's inequality and
+\eqref{eq:phasecold} therefore give
+\[
+ \E_P X(f^{(n)})^2\ge c_\tau ,
+\]
+since the lattice integral tends to one and the second moments pass
+to the limit by \cite[Lemma~1.11]{PW}. By the mean ergodic theorem
+for translations, $X(f^{(n)})$ converges in $L^2(P)$ to the projection
+$Y$ of $X(f)$ onto the translation-invariant functions.
+In particular $\E_P Y^2\ge c_\tau$. For any fixed bounded domain,
+omitting translates whose supports meet its closure changes the
+average by $o(1)$ in $L^2(P)$, by stationarity. Hence $Y$ is
+measurable up to completion from each open exterior.
+
+By symmetry both events $Y>0$ and $Y<0$ have positive probability.
+Conditioning $P$ on each gives translation-invariant locally normal
+laws, still satisfying \eqref{eq:dlr} because the conditioning event
+is exterior measurable for every fixed domain. Their expectations on
+$f$ are opposite and nonzero since $\E_P[X(f)\mid Y]=Y$.
+This proves Theorem~\ref{thm:phase}, using
+Proposition~\ref{prop:unique} above the threshold.
+
+\section{Extremal states and deterministic boundaries}\label{sec:extremal}
+
+Return to arbitrary $\mu,h$. Let $\mathcal G$ be the locally normal
+solutions of \eqref{eq:dlr} at these parameters. By an increasing
+cylinder we mean a bounded smooth coordinatewise increasing function
+with bounded first derivatives of finitely many smears against
+nonnegative smooth compactly supported tests. Write $P\preceq P'$
+if $\E_P F\le\E_{P'} F$ for all these cylinders. They determine
+laws: products of smooth increasing ramps recover joint upper
+orthant probabilities, and each signed test is a difference of two
+nonnegative tests. Thus $\preceq$ is a partial order.
+
+Let $P_{R,a}^\pm$ denote the \emph{cut} laws in $Q_R$ with constant
+exterior pins $\pm1/a$. For an increasing cylinder $F$ supported
+in $Q_R$ put
+\[
+ M_R^+(F)=\limsup_{a\to0}\E_{P_{R,a}^+}F_a,\qquad
+ M_R^-(F)=\liminf_{a\to0}\E_{P_{R,a}^-}F_a .
+\]
+
+\begin{proposition}\label{prop:extremal}
+The set $\mathcal G$ is compact and convex in the topology of local
+weak convergence. Every extreme point is a box limit with deterministic
+admissible boundary values. There are a greatest state $P^+$ and a
+least state $P^-$ in $\mathcal G$. Both are translation invariant
+and extreme. Along a common choice of meshes $a_n\downarrow0$,
+$P_{n,a_n}^\pm$ converge locally to $P^\pm$, also upon removal of
+the cut. For every bounded smooth increasing cylinder as defined above,
+\begin{equation}\label{eq:extremallimits}
+ \lim_{R\to\infty} M_R^+(F)=\E_{P^+}F,\qquad
+ \lim_{R\to\infty} M_R^-(F)=\E_{P^-}F .
+\end{equation}
+At $h=0$ and $\mu<\mu_c$ the two states have opposite nonzero means.
+\end{proposition}
+
+\begin{proof}
+\emph{Compactness.}
+We regard each finite-box field as zero off its box in the Polish space
+$H^{-3}_{\rm loc}(\R^3)$. The bounds \eqref{eq:domination}, uniform
+over the solutions on each fixed chart, imply tightness by exhaustion.
+If a sequence of solutions converges, approximate its $n$th member
+in a metric for weak convergence to accuracy $1/n$ by a box law on
+a cube containing $Q_n$ with mesh less than $1/n$. This is possible
+by Proposition~\ref{prop:transfer}. The limit is a box limit and
+therefore in $\mathcal G$.
+The set is closed under probability mixtures: local normality passes
+by integration, as does \eqref{eq:DLR-test} for each domain using
+common Borel versions of the trace and kernel.
+
+We will also use cut boxes on arbitrary exhausting sequences of cubes
+with admissible boundary data. They are locally tight as the mesh
+tends to zero, and all their limits are in $\mathcal G$. Indeed,
+condition on the exterior neighbors of a smaller cube growing to
+exhaust space with radius at most $1/a$. All those pins are admissible.
+Removing the cut inside this smaller cube costs $o(1)$ by
+Lemma~\ref{lem:cut}, so we obtain the same local limits as for
+mixtures of uncut box laws. This argument also gives
+\eqref{eq:local} for bounded local tests in cut boxes, by using a
+fixed smaller cube with a buffer.
+
+\emph{Deterministic data.}
+For $P$ extreme in $\mathcal G$, take the approximating mixtures of
+Proposition~\ref{prop:transfer}. At step $n$ sample only the boundary
+data, obtaining a random probability measure on fields, the box law
+for these data. Write $\pi_n$ for its distribution. All possible
+component measures over all $n$ have compact closure. Indeed any
+sequence with indices tending to infinity is tight by the uniform
+local comparison. At a fixed index the pins range over a compact cube
+and the box law depends continuously on them by the quartic tails.
+Hence along a subsequence $\pi_n$ converges weakly to some $\pi$.
+For each $m$ the closure of the component measures with indices at
+least $m$ has full $\pi$ measure. Every point in the intersection of
+these closures is a deterministic box limit, hence belongs to
+$\mathcal G$.
+
+Testing against bounded continuous functions shows that the barycenter
+of $\pi$ is $P$. If $\pi$ were not concentrated at $P$, some member of
+a countable determining class would have nonconstant expectation under
+the random measure. Splitting at a level strictly between two essential
+values gives two distinct barycenters in $\mathcal G$ whose nontrivial
+convex combination is $P$, a contradiction. Thus $P$ itself is a
+deterministic box limit.
+
+\emph{Common meshes and the two orders.}
+We need the following feature of the converse proof. Fix an integer
+$n$, a state $P\in\mathcal G$, finitely many bounded continuous
+cylinders supported in $Q_n$ and an accuracy. There exist mixtures on
+this \emph{same} cube approximating all the expectations to that
+accuracy for \emph{every sufficiently small mesh}. Indeed, first choose
+the enclosing ball, reference torus and bounded trace weight to attain
+half the desired accuracy. Weighted torus convergence and conditioning
+on admissibility then give the result on $Q_n$. We may also impose the
+cut throughout $Q_n$ at vanishing cost for this fixed $n$.
+
+Choose a countable dense family $P_j$ in $\mathcal G$ and a countable
+determining family of bounded continuous compactly supported cylinder
+observations, where support refers to the test functions. At step $n$
+use the preceding approximation for $j\le n$ and the first $n$
+observations supported in $Q_n$, with error at most $1/n$, on a
+common mesh $a_n$. Choose $a_n\downarrow0$ sufficiently fast that
+the cost in Lemma~\ref{lem:cut} for the entire cube tends to zero.
+For each fixed $j$ the corresponding cut mixtures converge locally
+to $P_j$ by tightness and the determining property. By association,
+each of these mixtures lies between $P_{n,a_n}^-$ and $P_{n,a_n}^+$.
+Consequently every joint subsequential limit of the latter two
+sequences belongs to $\mathcal G\times\mathcal G$ and bounds each
+$P_j$ from below and above, respectively. These bounds hold on all
+of $\mathcal G$ by continuity. The least and greatest states are
+unique, proving convergence along the whole chosen sequence.
+
+Translations preserve $\mathcal G$ by translating the approximating
+lattice boxes through mesh translations tending to the desired shift.
+They preserve the order in both directions, hence fix $P^\pm$. In any
+proper convex decomposition of $P^+$ within $\mathcal G$, both terms
+must attain its expectation on each increasing cylinder, hence coincide
+with it. The same holds for $P^-$. At zero field spin reversal exchanges
+the two. Below $\mu_c$, compare to the states in Theorem~\ref{thm:phase}
+on bounded increasing smooth truncations of a nonnegative unit smear.
+Local moments are finite by \eqref{eq:domination} and
+Lemma~\ref{lem:pair}. Removing the truncations proves the claim about
+the means.
+
+\emph{Order of limits.}
+At any fixed sufficiently large $R$, restrict the approximating
+cut boxes for $P^+$ to $Q_R$ and condition on its exterior neighbors.
+Their pins are at most $1/a_n$, so $\E_{P^+}F\le M_R^+(F)$.
+Conversely, along any $R_j\to\infty$ choose meshes tending to zero on
+which the upper expectations differ from $M_{R_j}^+(F)$ by at most
+$1/j$. Every cluster point of these cut laws is in $\mathcal G$,
+hence is dominated by $P^+$. Tightness gives the upper bound in
+\eqref{eq:extremallimits}. Reversing the inequalities gives the
+second limit.
+\end{proof}
+
+\section{Separating surfaces that extend to infinity}\label{sec:unbounded}
+
+\begin{theorem}\label{thm:unbounded}
+Let $D\subset\R^3$ be open, possibly unbounded, with locally $C^2$
+boundary $S$. In each of the greatest state $P^+$ and the least state
+$P^-$ of Proposition~\ref{prop:extremal} the restrictions of the field to
+$D$ and $D^{\rm ext}=\R^3\setminus\overline D$ are conditionally
+independent given the trace $\gamma_S X$.
+In particular this holds in the unique state whenever there is only
+one. The conditional laws for an unbounded domain may depend on
+the state.
+\end{theorem}
+
+Here locally $C^2$ means that near each boundary point $D$ is one
+side of a $C^2$ graph. On any fixed compact set we can complete the
+nearby portion of $S$ to the boundary of a bounded $C^2$ open set.
+Indeed intersect $D$ with a sufficiently large ball transverse to $S$,
+using Sard's theorem for squared radius restricted to $S$. Round the
+compact edge in the two transverse defining functions, taken negative
+inside. One may replace their maximum by a smooth convex regularization
+of the maximum which agrees with it away from the diagonal and has
+nonnegative partial derivatives summing to one. The gradients of the
+defining functions are independent near the edge, and for small
+regularization the change to the zero set is confined to this neighborhood.
+The surface estimates of Section~\ref{sec:surface} allow several components.
+Trace smears supported in the original patch agree for any such
+completion by the one-sided approximation of Lemma~\ref{lem:trace}
+and local normality. Use a countable exhaustion and countable dense
+families of continuous tests on the patches to define $\gamma_S X$.
+It is measurable from either open side, up to completion.
+
+We first show how to retain the information in a compact part of a
+surface without using the rest of the surface. This will allow us to
+put deterministic boundary conditions far away, then remove them by
+monotonicity.
+
+\subsection{Localizing the prediction}
+
+Use the notation of Section~\ref{sec:surface} on a fixed reference
+torus and a compact surface, written $\Sigma$ here. Write $\Sigma_a$
+for its separating sites. Take $K\subset V\subset\Sigma$ with $K$
+compact and $V$ relatively open.
+
+\begin{lemma}\label{lem:patch}
+Fix $K$ compact inside a relatively open $V\subset\Sigma$.
+Let $f_a$ be uniformly bounded smooth functions of the spins on
+$\Sigma_a$ with
+\[
+ |\partial_s f_a|\le C m_s\one_{\{\pi(s)\in K\}} .
+\]
+Use the partitions in the proof of Proposition~\ref{prop:predict}
+and let $Z_a^V$ consist of the clean averages on patches contained
+in $V$. For every sufficiently large $k$ and all sufficiently small
+$a$ depending on $k$ there are uniformly bounded predictors $B_{a,k}$
+such that
+\[
+ \E_{T_{a,L}^h}|f_a-B_{a,k}(Z_a^V)|^2\le C' k^{-1/3}.
+\]
+At fixed $k$ their Lipschitz constants are bounded independently of $a$.
+\end{lemma}
+
+\begin{proof}
+\emph{A second moment of the surface kernel.}
+In the proof of Lemma~\ref{lem:surface-rows} take the two potential
+bounds to powers $2/3$ and $1/3$, respectively. This gives
+\[
+ (1+V_{G_k})_-\le C\rho^{-2/3} k^{1/3}(1+|\log\rho|)^{1/3}
+             \le C k^{1/3} w .
+\]
+Fix $s\in\Sigma_a$ and put
+$p_s(x)=\sum_{j=1}^3\sin^2(\pi(x_j-s_j)/L)$.
+This function is comparable to squared periodic distance from $s$
+at fixed $L$. Both $\Delta p_s$ and $J_{G_k}p_s$ are bounded,
+the latter by the Lipschitz estimate of Lemma~\ref{lem:surface-collar}.
+Multiply \eqref{eq:surface-skeleton} for $G_k(\cdot,s)$ by $p_s$
+and integrate. The source vanishes since $p_s(s)=0$. Moving the
+two symmetric difference operators to $p_s$ gives
+\begin{equation}\label{eq:patch-moment}
+ k\int_{\Sigma_a} |s-t|^2 G_k(s,t)\,d\sigma_a(t)
+ \le C k^{1/3}\int w(x)G_k(x,s)\,dx
+ \le C k^{1/3}\chi_k(s)\le C k^{-2/3},
+\end{equation}
+by the exit estimate following \eqref{eq:surface-integrated}.
+
+\emph{Sensitivity to distant data.}
+In $\mathcal H=L^2(\Sigma_a,\sigma_a)$ let $W$ multiply by a
+Lipschitz cutoff valued in $[0,1]$, equal to one near $K$ and
+supported inside $V$, evaluated at one representative of each patch.
+Thus $W$ is constant on each lifted patch and commutes with $\Pi$.
+For large $k$ it is one on the derivative support and zero on patches
+not contained in $V$. Its values at $s,t$ differ by at most
+$C(|s-t|+k^{-1})$. For any symmetric kernel $B$ with
+$0\le B(s,t)\le k G_k(s,t)$ entrywise,
+\begin{equation}\label{eq:patch-comm}
+ \|B\|\le 2,\qquad
+ \|[W,B]\|\le C k^{-1/3},\qquad
+ \|[W,[W,B]]\|\le C k^{-2/3}.
+\end{equation}
+Indeed the commutators multiply the kernel by the first and second
+powers of this difference. Apply the row bound and
+\eqref{eq:patch-moment}, Cauchy--Schwarz for the first power,
+and Schur's test.
+
+Write $p$ for the density of the noisy vector $Y$, $Q=\mathrm{Id}-\Pi$,
+and $e(y)=\E[f_a\mid Y=y]$. We compare the two conditional expectations
+given $\Pi Y=z$ and $\Pi Y=z'$ by the coupling of
+\cite[Lemma~10.4]{J}. Let $\delta=z-z'$ and start $u,u'$ at zero
+in the range of $Q$, solving
+\[
+ du=k^{-1}Q\nabla\log p(z+u)\,dt+\sqrt{2/k}\,Q\,dB_t
+\]
+and the same equation for $z',u'$ with the same Brownian motion
+in $\mathcal H$. The drifts are globally Lipschitz by the Hessian
+formula for $p$ and strictly dissipative on the fibres by
+\eqref{eq:surface-hessian} and the patch estimate following it.
+The density on each fibre proportional to the restriction of $p$
+is invariant by integration by parts. Coupling to a stationary start
+gives convergence to that density by exponential contraction.
+
+Set $v=u-u'$ and $d=v+\delta$. Then
+\[
+ \dot v=-QA d,\qquad
+ A=\mathrm{Id}-B,\qquad
+ B=k\int_0^1 C_{z'+u'+\theta d}\,d\theta .
+\]
+The kernel $B$ satisfies \eqref{eq:patch-comm} at every time, and
+$QAQ\ge c\,\mathrm{Id}$ on the range of $Q$. Hence
+$\|v\|\le C\|\delta\|$ for all times, by bounding the forcing
+$-QA\delta$. If $z,z'$ differ only on the discarded patches, then
+$W\delta=0$ and for $j=1,2$ we have
+\[
+ \frac{d}{dt}(W^jv)=-QAQ W^jv-Q[W^j,A]d .
+\]
+Successively applying \eqref{eq:patch-comm} gives
+\[
+ \|Wd\|\le C k^{-1/3}\|\delta\|,\qquad
+ \|W^2d\|\le C k^{-2/3}\|\delta\| .
+\]
+For the second use
+$[W^2,A]=2[W,A]W+[W,[W,A]]$. In each case the norm of the solution
+is at most the supremum of the forcing norm divided by $c$.
+
+With $g_s=C\one_{\{\pi(s)\in K\}}$, the bound on $|\nabla e|$ in the
+proof of Proposition~\ref{prop:predict} is $kG_k g$ entrywise.
+Thus, when only discarded patches change,
+\[
+ |e(z+u)-e(z'+u')|
+ \le \langle g,W^2 kG_k |d|\rangle
+ \le C k^{-2/3}\|\delta\| .
+\]
+For the last step commute $W^2$ to the right as above and use
+$\|W^j|d|\|=\|W^j d\|$. Without the support restriction the ordinary
+bound is $C\|\delta\|$. Taking expectations and passing to stationarity
+gives these same two bounds for the predictor given $\Pi Y$.
+
+\emph{Discarding the distant data.}
+We have $\E\|\Pi Y\|^2\le C k$. Indeed each clean average has variance
+at most $Ck$ by the patch size, the surface ball bound and
+Lemma~\ref{lem:pair}, using \cite[Proposition~2.4]{BD} at nonzero
+field. The means are bounded by integrating the constant tilt. The
+noise contributes $\operatorname{rank}(\Pi)/k\le Ck$. Thus setting
+the discarded entries to zero in the noisy predictor costs at most
+$Ck^{-4/3}\E\|\Pi Y\|^2\le C k^{-1/3}$ in mean square.
+Before this change the error was at most $C/k$ by the two conditional
+variance estimates of Proposition~\ref{prop:predict}, which only
+require the derivative bound on $f_a$. Average out the retained
+noise by Jensen. The predictors remain bounded and Lipschitz,
+also in the ordinary coordinates of the finitely many averages since
+the squared $\mathcal H$ norm weights these by the patch masses.
+\end{proof}
+
+\subsection{Removing the distant boundary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unbounded}]
+The case of an empty boundary is immediate. Let $F$ be an increasing
+cylinder as in Proposition~\ref{prop:extremal}, with its tests compactly
+supported in $D$. We work first under $P^+$. Choose an integer $R$
+so large that $Q_R$ contains the supports with a buffer. Complete the
+surface near $\overline Q_R$ to a compact boundary $\Sigma$ as above.
+Choose a relatively open patch $V$ of $\Sigma$ agreeing with $S$,
+and a compact $K\subset V$ containing the projections of
+$\Sigma_a\cap Q_R$ for all sufficiently small $a$. We may do this
+since the completion agrees in a neighborhood of $\overline Q_R$.
+
+Let $f_{R,a}$ be the conditional mean of $F_a$ given the spins on
+$\Sigma_a\cap Q_R$ in the \emph{uncut} box $Q_R$ with exterior
+neighbors fixed at $1/a$. View it as a function of all pins on
+$\Sigma_a$ by ignoring those outside $Q_R$. It is increasing by
+association. It satisfies the derivative hypothesis of
+Lemma~\ref{lem:patch}, with constants allowed to depend on $R$.
+Indeed for this derivative estimate take a fixed torus containing
+the completed surface and the box with buffers. As in
+Proposition~\ref{prop:predict}, the covariance in the conditional
+law is dominated by the zero-field pair with the same sites pinned
+at zero, including zero box boundary. This last pair is at most $H$
+for the completed surface, since setting all other exterior spins to
+zero in that reference decreases the pair. The same estimate using
+$U$ in Lemma~\ref{lem:surface-collar} therefore applies right up
+to the edge of the observed patch.
+
+Consider the cut boxes $P_{n,a_n}^+$ converging to $P^+$ in
+Proposition~\ref{prop:extremal}. Along a subsequence, $f_{R,a_n}$
+converges jointly with the bulk field to a bounded function $g_R$ of
+the sharp trace on $V$ alone. Here are the details. Apply
+Lemma~\ref{lem:patch} on the fixed torus, then use \eqref{eq:local}
+for cut boxes on a fixed neighborhood of the completed surface. This
+gives mean-square error at most $C_R k^{-1/3}$ in upper limit.
+For each $k$, boundedness and the Lipschitz bound give a locally
+uniformly converging subsequence of the predictors. Take one subsequence
+for all integer $k$. The clean averages converge jointly with the
+bulk and with each other for finite lists, as in
+Proposition~\ref{prop:transfer}. Thus the limiting predictors are
+Cauchy in $L^2(P^+)$ as $k\to\infty$, by comparing any two to the same
+$f_{R,a_n}$ before passing to the limit. Their limit $g_R$ is measurable
+from the trace on $V$ and the same approximation gives the stated
+joint convergence.
+
+Condition in $P_{n,a_n}^+$ on every site except those in
+$(Q_R\cap D)\setminus\Sigma_{a_n}$. The surface sites separate the
+two open sides inside $Q_R$. The remaining neighbors outside the
+box are at most $1/a_n$. Replacing them by $1/a_n$ increases the
+conditional expectation of $F_{a_n}$. Removing the cut in the fixed
+box with these pins costs $o(1)$ uniformly in the admissible surface
+values by Lemma~\ref{lem:cut}. The resulting conditional expectation
+is $f_{R,a_n}$, by separation. Test the inequality against any bounded
+nonnegative continuous cylinder supported compactly in the open
+exterior and pass to the subsequence. Since $g_R$ is measurable
+from the exterior, we obtain
+\[
+ \E_{P^+}[F\mid X|_{D^{\rm ext}}]\le g_R
+ \quad\text{almost surely}.
+\]
+Indeed nonnegative continuous tests in each finite list of exterior
+coordinates determine the order of the two induced finite measures,
+hence so does the full collection on the exterior sigma field.
+
+On the other hand, the law of the spins in $Q_R$ under $P_{n,a_n}^+$
+is dominated by $P_{R,a_n}^+$, by conditioning outside that cube.
+Apply this to the increasing function $f_{R,a_n}$. In $P_{R,a_n}^+$
+its expectation differs from that of $F_{a_n}$ by $o(1)$, by removing
+the cut in the entire fixed box and using the definition of the
+conditional mean. Consequently
+\[
+ \E_{P^+} F\le\E_{P^+}g_R\le M_R^+(F).
+\]
+By \eqref{eq:extremallimits} the upper bound tends to $\E_{P^+}F$.
+The one-sided inequality now gives $g_R\to
+\E_{P^+}[F\mid X|_{D^{\rm ext}}]$ in $L^1(P^+)$. The subsequence
+used to obtain $g_R$ could depend on $R$. Every $g_R$ is measurable
+from $\gamma_S X$, so the limiting conditional expectation is too.
+
+For $P^-$ use exterior neighbors $-1/a$ and reverse the inequalities,
+with $M_R^-(F)$ in the last bound. In each case the increasing
+cylinders determine laws on $D$ as in Proposition~\ref{prop:extremal}.
+Thus the conditional law given the exterior equals that given the trace,
+which proves conditional independence.
+\end{proof}
+
+
+\section{Conclusion}
+The trace determines conditional laws at every mass through estimates
+on one enclosing torus at a time. The volume-independent comparison
+is applied at a positive distance from the data it changes.
+At the critical mass, control of typical distant data is enough to
+show uniqueness despite infinite susceptibility. Below that mass
+we obtain at least two states. Whether the unbounded-domain statement
+holds for all possible extremal states and whether there are interface
+states remain open here.
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BG} N. Barashkov and T.~S. Gunaratnam, \emph{The Markov property for $\varphi^4_3$ on the cylinder}, arXiv:2506.21466v2 (2025).
+\bibitem{BD} R. Bauerschmidt and B. Dagallier, \emph{Log-Sobolev inequality for the $\varphi^4_2$ and $\varphi^4_3$ measures}, Comm. Pure Appl. Math. \textbf{77} (2024), 2579--2612.
+\bibitem{BL} H.~J. Brascamp and E.~H. Lieb, \emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation}, J. Funct. Anal. \textbf{22} (1976), 366--389.
+\bibitem{DSS} J. Ding, J. Song and R. Sun, \emph{A new correlation inequality for Ising models with external fields}, Probab. Theory Related Fields \textbf{186} (2023), 477--492.
+\bibitem{EMN} R.~S. Ellis, J.~L. Monroe and C.~M. Newman, \emph{The GHS and other correlation inequalities for a class of even ferromagnets}, Comm. Math. Phys. \textbf{46} (1976), 167--182.
+\bibitem{FKG} C.~M. Fortuin, P.~W. Kasteleyn and J. Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), 89--103.
+\bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer, \emph{Infrared bounds, phase transitions and continuous symmetry breaking}, Comm. Math. Phys. \textbf{50} (1976), 79--95.
+\bibitem{GKS} J. Ginibre, \emph{General formulation of Griffiths' inequalities}, Comm. Math. Phys. \textbf{16} (1970), 310--328.
+\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman, \emph{Concavity of magnetization of an Ising ferromagnet in a positive external field}, J. Math. Phys. \textbf{11} (1970), 790--795.
+\bibitem{Lebowitz} J.~L. Lebowitz, \emph{GHS and other inequalities}, Comm. Math. Phys. \textbf{35} (1974), 87--92.
+\bibitem{PW} J. Peroni and H. Weber, \emph{Ergodicity of the infinite-volume $\Phi^4_3$ dynamics up to the critical temperature}, arXiv:2612.37339v2 (2026).
+\bibitem{GS} B. Simon and R.~B. Griffiths, \emph{The $(\phi^4)_2$ field theory as a classical Ising model}, Comm. Math. Phys. \textbf{33} (1973), 145--164.
+\bibitem{J} D. Goel, \emph{Above the Critical Mass, 3D $\phi^4$ Quantum Fields Consist Only of Particles and Obey the Plane Markov Property}, version 1, Zenodo, \href{https://doi.org/10.5281/zenodo.25626987}{doi:10.5281/zenodo.25626987} (2026).
+\bibitem{Zhao} G. Zhao, \emph{Double currents and the relaxation trichotomy for dynamical $\Phi^4_3$}, Zenodo, \href{https://doi.org/10.5281/zenodo.25449305}{doi:10.5281/zenodo.25449305} (2026).
+\end{thebibliography}
+
+\end{document}
