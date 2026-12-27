@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "QuarticField",
+  "theorem_names": [
+    "LatticeGibbs.Quartic.isProbabilityMeasure_gibbsMeasure",
+    "QuarticField.bounded_and_phase_from_estimates",
+    "QuarticField.main_from_estimates"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
