@@ -1,0 +1,207 @@
+version: v0.4
+project:
+  name: "Boundary traces and phase structure of the three-dimensional quartic field given named estimates"
+  description: >-
+    Conditional proofs of Theorems 1.1, 7.1 and 9.1 of version 1. The finite Gibbs
+    normalization is included as a dependency of the law. At positive coupling and
+    arbitrary real mass and constant field, one specification on bounded C² domains
+    serves all sufficiently large enclosing dyadic reference tori and all box limits. Box limits coincide with
+    locally normal solutions of the conditional equations. Nonzero field or uniform
+    susceptibility gives uniqueness. Uniform zero-field susceptibility holds exactly
+    above a finite threshold. At zero field there is uniqueness at and above the
+    threshold and invariant phases with opposite nonzero means below it.
+    At criticality and zero field, fix two nonnegative smooth compactly supported
+    tests of integral one and translate the second by z. For sufficiently large
+    maximum norm R of z, the covariance is bounded below by c R^(-3/2) and above
+    by C/R with positive constants. Its integral over translations diverges.
+    On possibly unbounded open sets with locally C² boundary
+    and the local one-sided condition, conditional independence holds separately in
+    the least and greatest states. Inputs include finite correlation inequalities,
+    reference moments and modes, local Green, shell and response estimates,
+    critical lattice estimates, tubular geometry and conditional Brascamp-Lieb
+    (FibreBL). The combined theorem also assumes FibreEquilibrium, used for
+    spatial separation.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR]
+  msc2020: [81T08, 82B26, 60G60]
+sources:
+- title: "The Boundary Trace Determines the Interior Law of the 3D Quartic Quantum Field at Every Mass"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25645976"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25645976
+  relationship: formalizes
+  note: "Version 1, DOI 10.5281/zenodo.25645977, Theorems 1.1, 7.1 and 9.1."
+- title: "Above the Critical Mass, 3D φ⁴ Quantum Fields Consist Only of Particles and Obey the Plane Markov Property"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25626987"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25626987
+  relationship: other
+  note: >-
+    Version 1, Sections 4 to 6 and 8. Local Green, cube, heat, shell, response,
+    insertion, skeleton and Simon-Lieb inputs in PhaseInputs, InteriorMean,
+    Heat.LineEstimate and NetRisk.Estimates. Section 10 uses the fibre arguments.
+- title: "Double currents and the relaxation trichotomy for dynamical Φ⁴₃"
+  authors: [Guangqian Zhao]
+  id: "10.5281/zenodo.25449305"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25449305
+  relationship: other
+  note: "PhaseInputs.zhao, scales and pairs. Proposition 2, (2.5), Section 3 and (6.2), with g equal to four times the quartic coupling."
+- title: "Ergodicity of the infinite-volume Φ⁴₃ dynamics up to the critical temperature"
+  authors: [J. Peroni, H. Weber]
+  id: "arXiv:2612.37339v2"
+  type: paper
+  location: https://arxiv.org/abs/2612.37339v2
+  relationship: other
+  note: >-
+    PhaseInputs.chart and modes. The finite-volume part of (1.27) supplies moments for every mass and even side.
+    The use of (1.20) in the proof of Theorem 1.1 is confined to dyadic sides
+    and one high-mass interval with the side condition of Theorem 1.2.
+- title: "Log-Sobolev inequality for the φ⁴₂ and φ⁴₃ measures"
+  authors: [Roland Bauerschmidt, Benoit Dagallier]
+  id: "arXiv:2202.02295"
+  type: paper
+  location: https://arxiv.org/abs/2202.02295
+  relationship: other
+  note: "Proposition 2.4, covariance comparison with signed fields in PhaseInputs.spin."
+- title: "General formulation of Griffiths' inequalities"
+  authors: [Jean Ginibre]
+  id: "10.1007/BF01646537"
+  type: paper
+  location: https://doi.org/10.1007/BF01646537
+  relationship: other
+  note: "1970, pp. 310–328. Ferromagnetic comparison for the spin, pair, bond and source estimates."
+- title: "The (φ⁴)₂ field theory as a classical Ising model"
+  authors: [Barry Simon, Robert B. Griffiths]
+  id: "10.1007/BF01645626"
+  type: paper
+  location: https://doi.org/10.1007/BF01645626
+  relationship: other
+  note: "1973, Theorems 1 and 2. Quartic spin approximation underlying the correlation and concavity hypotheses."
+- title: "The GHS and other correlation inequalities for a class of even ferromagnets"
+  authors: [Richard S. Ellis, James L. Monroe, Charles M. Newman]
+  id: "10.1007/BF01608495"
+  type: paper
+  location: https://doi.org/10.1007/BF01608495
+  relationship: other
+  note: "1976, pp. 167–182. GHS on nonnegative field rays."
+- title: "GHS and other inequalities"
+  authors: [Joel L. Lebowitz]
+  id: "10.1007/BF01646608"
+  type: paper
+  location: https://doi.org/10.1007/BF01646608
+  relationship: other
+  note: "1974, pp. 87–92. Zero-field four-point comparison in PhaseInputs.four and the upper bound in PairInequalities.four via spin approximation."
+- title: "Infrared bounds, phase transitions and continuous symmetry breaking"
+  authors: [J. Fröhlich, B. Simon, T. Spencer]
+  id: "10.1007/BF01608557"
+  type: paper
+  location: https://doi.org/10.1007/BF01608557
+  relationship: other
+  note: "Section 2, the finite periodic Gaussian domination estimate in PhaseInputs.gaussian."
+- title: "Regularity of the distance function"
+  authors: [Robert L. Foote]
+  id: "10.1090/S0002-9939-1984-0749908-9"
+  type: paper
+  location: https://doi.org/10.1090/S0002-9939-1984-0749908-9
+  relationship: other
+  note: "1984, pp. 153–155. Nearest-point regularity used in the tubular Taylor reduction for NetRisk.Estimates.tubes."
+- title: "Asymmetric Covariance Estimates of Brascamp-Lieb Type and Related Inequalities for Log-concave Measures"
+  authors: [Eric A. Carlen, Dario Cordero-Erausquin, Elliott H. Lieb]
+  id: "arXiv:1106.0709"
+  type: paper
+  location: https://arxiv.org/abs/1106.0709
+  relationship: other
+  note: "Equation (1.3) gives the underlying variance inequality. The weighted conditional FibreBL reduction in the guide is assumed."
+- title: "High-dimensional Bayesian inference via the Unadjusted Langevin Algorithm"
+  authors: [Alain Durmus, Eric Moulines]
+  id: "arXiv:1605.01559"
+  type: paper
+  location: https://arxiv.org/abs/1605.01559
+  relationship: other
+  note: "Section 2, H1, H2 and Proposition 1 for the continuous diffusion. FibreEquilibrium uses the reduction in the guide."
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: QuarticField
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Boundary traces and phase structure of the three-dimensional quartic field given named estimates"
+  abstract: >-
+    The formalization proves the common bounded-domain conditional law, the
+    phase criterion and critical correlation estimates, and spatial separation
+    within the ordered endpoint states, given named estimates. The guide lists
+    the hypotheses, including the two finite-dimensional reductions used outside Lean.
+status:
+  scope: >-
+    Theorems 1.1, 7.1 and 9.1 given PhaseInputs, GHS, InteriorMean, Heat.LineEstimate,
+    NetRisk.Estimates including FibreBL, and for the combined theorem FibreEquilibrium.
+    One additional comparison checks normalization of the finite law. Three open
+    comparison goals in RegistryChallenge.lean are excluded from the solution count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Restrictions record evaluations on tests supported in an open set. The trace
+    uses countably many coordinates. Torus fields use periodic lifts.
+    The proof uses smooth surface observations and determining ramps. It omits
+    the literal hard-partition assertions of Proposition 4.1 and Lemma 9.2.
+    Sampling uses a compact set in the chart of maximum-norm diameter less than
+    half the side. The auxiliary collar and row bounds use a nonempty frontier in
+    a closed maximum-norm ball of radius R about zero and side greater than 8(R+1). The general conditional
+    variance and equilibrium reductions are given as mathematical hypotheses.
+review:
+  status: machine-checked
+  reviewers: []
+alignment:
+  namespace: QuarticField
+  statements:
+  - source: "Definition of the finite probability law"
+    lean: LatticeGibbs.Quartic.isProbabilityMeasure_gibbsMeasure
+    module: RegistryChallenge
+    status: proved
+    note: "Finite index type, positive quartic coefficients. This dependency supplies normalization."
+  - source: "Theorems 1.1 and 7.1"
+    lean: QuarticField.bounded_and_phase_from_estimates
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The bounded-domain specification and phase conclusions at one parameter,
+      given PhaseInputs, GHS, InteriorMean, Heat.LineEstimate and NetRisk.Estimates
+      including FibreBL. The state alternatives and critical bounds in 7.1 use zero field.
+  - source: "Theorems 1.1, 7.1 and 9.1"
+    lean: QuarticField.main_from_estimates
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      All three for the same specification at each parameter, given the preceding
+      parameter-dependent hypotheses for all parameters, the heat and net estimates
+      including FibreBL, and FibreEquilibrium. Spatial separation holds for the ordered
+      endpoint states separately and for the unique state when there is only one.
