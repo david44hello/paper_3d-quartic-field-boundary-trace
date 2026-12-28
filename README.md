@@ -1,9 +1,9 @@
 # The Boundary Trace Determines the Interior Law of the 3D Quartic Quantum Field at Every Mass
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/BKLBZ.GBSDP  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25645977  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25701027  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25645976
 
 ## Abstract
@@ -22,11 +22,13 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d-qua
 
 ## Contents
 
-- `paper/3d_quartic_field_boundary_trace_v1.pdf`: the paper (v1, 23 pages).
-- `paper/3d_quartic_field_boundary_trace_v1.tex`: its LaTeX source.
+- `paper/3d_quartic_field_boundary_trace_v2.pdf`: the paper (v2, 23 pages).
+- `paper/3d_quartic_field_boundary_trace_v2.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization (see [`lean/README.md`](lean/README.md)).
 - `LICENSE`: repository license.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
